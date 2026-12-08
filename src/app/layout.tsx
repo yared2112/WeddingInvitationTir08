@@ -15,7 +15,9 @@ const ethiopic = Noto_Sans_Ethiopic({
 
 const siteUrl =
   process.env.INVITE_BASE_URL ??
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://wedding-invitation-gray-nu.vercel.app");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

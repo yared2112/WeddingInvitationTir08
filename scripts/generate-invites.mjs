@@ -7,7 +7,8 @@ nextEnv.loadEnvConfig(process.cwd());
 
 // Set INVITE_BASE_URL to your deployed domain before generating production links.
 const BASE_URL =
-  process.env.INVITE_BASE_URL || "http://localhost:3000";
+  process.env.INVITE_BASE_URL ||
+  "https://wedding-invitation-gray-nu.vercel.app";
 
 const INPUT_PATH = path.join("scripts", "guests.csv");
 const OUTPUT_DIR = path.join("scripts", "output");
@@ -155,7 +156,9 @@ function run() {
 
     const guestName = fullNameEn || fullNameAm;
     const codeKey = inviteCodeKey(guestName);
-    const existingCode = existingInviteCodes.get(guestName.trim().toLowerCase());
+    const existingCode = existingInviteCodes.get(
+      guestName.trim().toLowerCase(),
+    );
     const inviteCode = buildInviteCode(
       usedCodes,
       inviteCodeRaw || inviteCodeRegistry[codeKey] || existingCode || "",
