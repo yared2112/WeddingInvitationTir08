@@ -30,9 +30,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# environment files
 .env*
-.env*.local
 
 # vercel
 .vercel
@@ -44,3 +43,9 @@ next-env.d.ts
 # Guest CSVs & generated Telegram/WhatsApp links
 scripts/guests.csv
 scripts/output/
+
+# cache
+.cache
+.eslintcache
+.turbo
+.swc
