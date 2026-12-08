@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wedding Invitation
 
-## Getting Started
-
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000/?guest=65bb4e14111fc3d750689b0200907214`. The local mock roster includes all three sample invite codes. RSVP and check-in changes are kept in browser state for local testing and reset when the page reloads.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Generate the share page with:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+node scripts/generate-invites.mjs
+```
 
-## Learn More
+By default, its invitation links use `http://localhost:3000`. Open `scripts/output/share-links.html` locally to inspect the generated Telegram and WhatsApp messages. A phone or a social app crawler cannot reach your computer's `localhost`, so previews and cross-device links need a public URL or tunnel.
 
-To learn more about Next.js, take a look at the following resources:
+## Guest list
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edit `scripts/guests.csv`, then run the generator. It writes:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `scripts/output/supabase-import.csv` for the initial guest import
+- `scripts/output/share-links.html` with personalized share links
 
-## Deploy on Vercel
+The generator retains invite codes in `scripts/invite-codes.json`, accepts an optional `invite_code` column, and creates random 128-bit codes for new guests. Keep `invite_code` unique in Supabase. The import CSV contains roster fields only, so an upsert keyed by `invite_code` will leave live RSVP and check-in state alone. If the sample guests are already in Supabase, review and run `scripts/reconcile-supabase-guests.sql` to merge duplicate rows, preserve RSVP/check-in state and blessing links, and align codes, headcounts, and tables with the source CSV.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Supabase and production
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app uses the server-side service role key for guest lookups, RSVP updates, blessing reads, and check-in. Add these environment variables locally or in the deployment environment:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY` (server only; never prefix it with `NEXT_PUBLIC_`)
+- `ADMIN_PIN` (a strong private value; local development defaults to `2019`)
+- `INVITE_BASE_URL` (the deployed site URL, such as `https://example.com`)
+
+Run `scripts/supabase-schema.sql` in the Supabase SQL editor to create the tables and enable row-level security. The generated import CSV supplies guest names, codes, party limits, tables, and initial RSVP values. Browser requests do not use the service role key.
+
+Set `INVITE_BASE_URL` before generating links for distribution. Rebuild and deploy after updating it so both invitation URLs and Open Graph image URLs use the deployed host.
+
+## Checks
+
+```bash
+npm run lint
+npm run build
+```

@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #fffdf8;
+  --bg-card: #ffffff;
+  --bg-tint: #fdf6e9;
+  --text-primary: #2b2118;
+  --text-muted: #6b5b4e;
+  --accent-gold: #d4a017;
+  --accent-gold-light: #f7e7b4;
+  --accent-crimson: #9e1b32;
+  --accent-emerald: #1b6b43;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  background-image:
+    radial-gradient(
+      circle at top right,
+      rgba(212, 160, 23, 0.12),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(158, 27, 50, 0.06),
+      transparent 45%
+    );
+}
