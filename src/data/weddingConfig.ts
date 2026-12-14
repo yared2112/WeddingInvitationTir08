@@ -7,8 +7,8 @@ export const WEDDING_CONFIG = {
     en: "Henok Teklewold & Yodit Fikru",
   },
   programTitle: {
-    am: "የሔኖክ ተክለወልድ እና ዮዲት ፍቅሩ የሰርግ ሥርዓት",
-    en: "Henok & Yodit Wedding Ceremony",
+    am: "የሔኖክ ተክለወልድ እና ዮዲት ፍቅሩ የሰርግ ሥነ-ሥርዓት",
+    en: "Wedding Ceremony of Henok Teklewold & Yodit Fikru",
   },
   // Primary ceremony start time in East Africa Time (Addis Ababa, UTC+3)
   targetDateIso: "2027-01-10T09:30:00+03:00",

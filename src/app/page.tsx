@@ -167,8 +167,8 @@ function InvitationExperience() {
         onTriggerAudio={startAudio}
         onComplete={() => setEnvelopeOpen(true)}
       />
-
       {/* Sticky Top Control Bar */}
+      <div className="invitation-content">
       <TopControlBar
         lang={lang}
         onToggleLang={() => setLang(lang === "am" ? "en" : "am")}
@@ -180,7 +180,7 @@ function InvitationExperience() {
       />
 
       {/* Main Invitation Body */}
-      <div className="mx-auto max-w-xl px-4 pt-8 space-y-10">
+      <div className="invitation-content mx-auto max-w-xl space-y-7 px-4 pt-8 sm:space-y-10">
         <HeroSection
           lang={lang}
           guestName={currentGuestName}
@@ -188,6 +188,7 @@ function InvitationExperience() {
           invitedPrefix={t.invitedPrefix}
           invitationHeading={t.invitationHeading}
           invitationSubtitle={t.invitationSubtitle}
+          isVisible={envelopeOpen}
         />
 
         {/* Optional Table Number Badge (Automatically hidden if null/empty) */}
@@ -201,6 +202,7 @@ function InvitationExperience() {
         <CountdownSection
           lang={lang}
           heading={t.countdownHeading}
+          addCalendarBtn={t.addCalendarBtn}
           labels={{
             days: t.days,
             hours: t.hours,
@@ -214,8 +216,6 @@ function InvitationExperience() {
         <ScheduleSection
           lang={lang}
           heading={t.scheduleHeading}
-          openMapBtn={t.openMapBtn}
-          addCalendarBtn={t.addCalendarBtn}
         />
 
         <TibebDivider />
@@ -239,6 +239,7 @@ function InvitationExperience() {
           heading={t.blessingWallHeading}
           emptyText={t.blessingWallEmpty}
         />
+      </div>
       </div>
     </main>
   );

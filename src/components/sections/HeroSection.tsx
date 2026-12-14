@@ -1,9 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect } from "react";
+import { motion, useAnimationControls } from "framer-motion";
+import Image from "next/image";
 import { Lang } from "@/src/types/wedding";
 import { WEDDING_CONFIG } from "@/src/data/weddingConfig";
-import Image from "next/image";
 
 interface HeroSectionProps {
   lang: Lang;
@@ -12,6 +13,7 @@ interface HeroSectionProps {
   invitedPrefix: string;
   invitationHeading: string;
   invitationSubtitle: string;
+  isVisible: boolean;
 }
 
 export default function HeroSection({
@@ -21,55 +23,121 @@ export default function HeroSection({
   invitedPrefix,
   invitationHeading,
   invitationSubtitle,
+  isVisible,
 }: HeroSectionProps) {
+  const blessing = useAnimationControls();
+  const guest = useAnimationControls();
+  const title = useAnimationControls();
+
+  useEffect(() => {
+    if (!isVisible) return;
+    let cancelled = false;
+    const sequence = async () => {
+      await blessing.start({
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        transition: { duration: 1 },
+      });
+      if (cancelled) return;
+      await guest.start("stitched");
+      if (cancelled) return;
+      await title.start("visible");
+    };
+    void sequence();
+    return () => {
+      cancelled = true;
+    };
+  }, [isVisible, blessing, guest, title]);
+
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7 }}
-      className="text-center space-y-5"
-    >
-      {/* Orthodox Blessing Header */}
-      <p className="text-xs sm:text-sm font-semibold tracking-wide text-[#8C6D1F] font-ethiopic">
+    <section className="space-y-6 text-center">
+      <motion.p
+        initial={{ opacity: 0, y: 14, filter: "blur(5px)" }}
+        animate={blessing}
+        className="text-xs font-semibold tracking-wide text-[#8C6D1F] font-ethiopic sm:text-sm"
+      >
         ✝ {orthodoxBlessing} ✝
-      </p>
+      </motion.p>
 
-      {/* Personalized Guest Pill */}
-      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/40 bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2C241E] shadow-sm font-ethiopic">
-        <span className="text-[#8C6D1F]">{invitedPrefix}:</span>
-        <span>{guestName}</span>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 12, scale: 0.96 }}
+        animate={guest}
+        variants={{
+          stitched: {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+          },
+        }}
+        className="relative mx-auto mt-6 aspect-5/5 w-full max-w-sm overflow-hidden rounded-2xl border-4 border-[#c5a66d]/60 px-7 py-8 shadow-[0_8px_24px_rgba(74,45,28,0.18)] sm:min-h-64 sm:py-10"
+      >
+        <Image
+          src={WEDDING_CONFIG.heroImage}
+          alt=""
+          fill
+          sizes="(max-width: 640px) 80vw, 416px"
+          className="object-cover object-[center_62%]"
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-[#211714]/55 via-[#211714]/25 to-[#211714]/45" />
+        <div className="relative z-10 rounded-xl bg-[#fffaf0]/60 px-3 py-1 shadow-sm backdrop-blur-[1px]">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#563718] sm:text-[14px]">
+            {invitedPrefix}
+          </p>
+          <div className="relative my-2 h-px bg-linear-to-r from-transparent via-[#9d762e]/70 to-transparent" />
+          <motion.p
+            initial={{ clipPath: "inset(0 100% 0 0)" }}
+            animate={guest}
+            variants={{
+              stitched: {
+                clipPath: "inset(0 0% 0 0)",
+                transition: { delay: 0.18, duration: 0.9, ease: "easeOut" },
+              },
+            }}
+            aria-label={guestName}
+            className={`relative text-base font-semibold leading-snug text-[#38242a] sm:text-lg ${lang === "am" ? "font-ethiopic" : "font-serif"}`}
+          >
+            {guestName}
+          </motion.p>
+        </div>
+      </motion.div>
 
-      {/* Invitation Title & Couple Names */}
-      <div className="space-y-2 pt-1">
-        <p className="text-xs uppercase tracking-[0.25em] text-[#8B1E24] font-semibold font-ethiopic">
+      <motion.div
+        initial={{ opacity: 0, y: 22, scale: 0.97 }}
+        animate={title}
+        variants={{
+          visible: {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+          },
+        }}
+        className="relative mx-auto max-w-2xl overflow-hidden rounded-4xl border border-[#c69b4a]/40 bg-[linear-gradient(145deg,rgba(255,253,248,0.97),rgba(250,239,220,0.92))] px-5 py-7 shadow-[0_18px_48px_rgba(75,39,25,0.14)] sm:px-9 sm:py-9"
+      >
+        <div className="pointer-events-none absolute inset-2 rounded-3xl border border-[#c69b4a]/25" />
+        <p className="relative text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8B1E24] font-ethiopic sm:text-xs">
           {invitationHeading}
         </p>
         <h1
-          className={`text-4xl sm:text-5xl font-bold text-[#2C241E] ${
-            lang === "am" ? "font-ethiopic" : "font-serif"
-          }`}
+          className={`relative mx-auto mt-3 max-w-xl text-3xl font-bold leading-tight text-[#43242b] sm:text-5xl ${lang === "am" ? "font-ethiopic" : "font-serif"}`}
         >
           {WEDDING_CONFIG.programTitle[lang]}
         </h1>
-      </div>
-
-      {/* Subtitle */}
-      <p className="mx-auto max-w-md text-sm sm:text-base leading-relaxed text-[#5A4D41] font-ethiopic">
-        {invitationSubtitle}
-      </p>
-
-      {/* Framed Bride & Groom Hero Photograph */}
-      <div className="relative mx-auto mt-6 aspect-4/5 w-full max-w-sm overflow-hidden rounded-2xl border-4 border-[#C59B27]/50 bg-[#E8DCC8] shadow-xl">
-        <Image
-          src={WEDDING_CONFIG.heroImage}
-          alt={WEDDING_CONFIG.coupleNames[lang]}
-          className="h-full w-full object-cover"
-          fill
-          //   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-        <div className="pointer-events-none absolute inset-2 rounded-xl border border-white/40" />
-      </div>
-    </motion.section>
+        <div
+          className="mx-auto my-4 flex max-w-xs items-center gap-3 text-[#b58b42]"
+          aria-hidden="true"
+        >
+          <span className="h-px flex-1 bg-linear-to-r from-transparent to-[#b58b42]/70" />
+          ✦
+          <span className="h-px flex-1 bg-linear-to-l from-transparent to-[#b58b42]/70" />
+        </div>
+        <p className="relative mx-auto max-w-lg text-sm leading-relaxed text-[#5A4D41] font-ethiopic sm:text-base">
+          {invitationSubtitle}
+        </p>
+      </motion.div>
+    </section>
   );
 }

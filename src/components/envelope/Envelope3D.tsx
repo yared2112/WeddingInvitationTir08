@@ -29,9 +29,10 @@ export default function Envelope3D({
     setAnimating(true);
     onTriggerAudio();
 
+    // Let the card remain fully visible for four seconds before revealing the page.
     setTimeout(() => {
       onComplete();
-    }, 1500);
+    }, 5600);
   };
 
   return (
@@ -40,8 +41,8 @@ export default function Envelope3D({
         <motion.div
           key="envelope-gatekeeper"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04 }}
-          transition={{ duration: 0.65, ease: "easeInOut" }}
+          exit={{ opacity: 0, scale: 1.04, filter: "blur(4px)" }}
+          transition={{ duration: 0.65, ease: "easeInOut", delay: 0.2 }}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_center,#FFFDF8_0%,#F6E6C6_100%)] px-4 select-none"
         >
           {/* Top Orthodox Blessing */}
@@ -70,8 +71,8 @@ export default function Envelope3D({
               initial={{ y: 0 }}
               animate={animating ? { y: -115, scale: 1.03 } : { y: 0 }}
               transition={{
-                delay: 0.45,
-                duration: 0.85,
+                delay: 0.8,
+                duration: 1.35,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="absolute inset-x-5 top-4 bottom-4 z-10 flex flex-col items-center justify-center rounded-xl bg-white p-6 text-center shadow-lg border border-[#D4A017]/50"
@@ -84,7 +85,7 @@ export default function Envelope3D({
               </h2>
               <div className="my-3 h-0.5 w-20 bg-linear-to-r from-transparent via-[#D4A017] to-transparent" />
               <p className="text-xs font-medium text-[#6B5B4E] font-serif italic">
-                {WEDDING_CONFIG.dualDateDisplay.gregorian_en}
+                {/* {WEDDING_CONFIG.dualDateDisplay.gregorian_en} */}
               </p>
             </motion.div>
 
@@ -113,7 +114,7 @@ export default function Envelope3D({
                   ? { rotateX: 180, zIndex: 5 }
                   : { rotateX: 0, zIndex: 30 }
               }
-              transition={{ duration: 0.65, ease: "easeInOut" }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}
               style={{
                 transformOrigin: "top center",
                 transformStyle: "preserve-3d",
@@ -131,7 +132,7 @@ export default function Envelope3D({
               }
               transition={
                 animating
-                  ? { duration: 0.3 }
+                  ? { duration: 0.9, ease: "easeInOut" }
                   : { repeat: Infinity, duration: 2.4, ease: "easeInOut" }
               }
               className="absolute left-1/2 top-[53%] z-40 -translate-x-1/2 -translate-y-1/2"
@@ -144,7 +145,7 @@ export default function Envelope3D({
           <motion.p
             animate={{ opacity: [0.7, 1, 0.7] }}
             transition={{ repeat: Infinity, duration: 2 }}
-            className="mt-8 rounded-full bg-white/80 px-5 py-2 text-center text-sm font-bold text-[#7A5810] shadow-sm border border-[#D4A017]/30 font-ethiopic"
+            className="mt-8 rounded-full border border-[#845b29]/30 bg-[#fffdf8]/95 px-5 py-2 text-center text-sm font-bold text-[#56370f] shadow-lg backdrop-blur-md font-ethiopic"
           >
             {tapPrompt}
           </motion.p>

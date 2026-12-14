@@ -22,7 +22,7 @@ export default function TopControlBar({
   langSwitchLabel,
 }: TopControlBarProps) {
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#FFFDF8]/90 border-b border-[#D4A017]/30 backdrop-blur-md">
+    <header className="sticky top-0 z-40 mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-5xl border border-[#845b29]/25 bg-[#fffdf8]/95 text-[#342018] backdrop-blur-md sm:mt-4">
       <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-3">
         {/* Orthodox Mezmure Play / Pause Pill */}
         <button

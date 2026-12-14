@@ -1,22 +1,17 @@
 "use client";
 
-import { Clock, MapPin, Navigation, CalendarPlus } from "lucide-react";
+import { Clock, MapPin, ExternalLink } from "lucide-react";
 import { Lang } from "@/src/types/wedding";
 import { WEDDING_CONFIG } from "@/src/data/weddingConfig";
-import { downloadEventIcs } from "@/src/lib/calendarIcs";
 
 interface ScheduleSectionProps {
   lang: Lang;
   heading: string;
-  openMapBtn: string;
-  addCalendarBtn: string;
 }
 
 export default function ScheduleSection({
   lang,
   heading,
-  openMapBtn,
-  addCalendarBtn,
 }: ScheduleSectionProps) {
   return (
     <section className="space-y-5">
@@ -48,7 +43,7 @@ export default function ScheduleSection({
                   {title}
                 </h3>
                 <div className="flex items-start gap-2 text-sm text-[#6B5B4E] font-ethiopic">
-                  <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-[#9E1B32]" />
+                  <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-[#1B6B43]" />
                   <div>
                     <p className="font-semibold text-[#2B2118]">{venue}</p>
                     <p className="text-xs text-[#6B5B4E]">{address}</p>
@@ -56,27 +51,25 @@ export default function ScheduleSection({
                 </div>
               </div>
 
-              {/* Action Buttons: Google Maps + Save to Calendar (.ics) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                <a
-                  href={event.map_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#9E1B32] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#821528] font-ethiopic"
-                >
-                  <Navigation className="h-3.5 w-3.5" />
-                  <span>{openMapBtn}</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => downloadEventIcs(event, lang)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D4A017] bg-[#FDF6E9] px-4 py-2.5 text-xs font-bold text-[#8A6812] transition hover:bg-[#D4A017]/20 font-ethiopic"
-                >
-                  <CalendarPlus className="h-3.5 w-3.5" />
-                  <span>{addCalendarBtn}</span>
-                </button>
-              </div>
+              <a
+                href={event.map_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title} — ${venue}, ${address}. Open in Google Maps`}
+                className="group/map block overflow-hidden rounded-2xl border border-[#D4A017]/40 bg-[#FDF6E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E1B32]"
+              >
+                <iframe
+                  title={`${venue} map`}
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(`${venue}, ${address}, Yeka Subcity, Addis Ababa, Ethiopia`)}&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="pointer-events-none h-48 w-full border-0 sm:h-56"
+                />
+                <span className="flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold text-[#8A6812] transition group-hover/map:bg-[#D4A017]/15 font-ethiopic">
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  {lang === "am" ? "በGoogle Maps ይክፈቱ" : "Open in Google Maps"}
+                </span>
+              </a>
             </div>
           );
         })}

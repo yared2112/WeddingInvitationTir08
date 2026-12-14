@@ -2,7 +2,7 @@
   "am": {
     "langSwitchLabel": "English",
     "envelopeTapPrompt": "ጥሪውን ለመክፈት ማህተሙን ይጫኑ",
-    "invitedPrefix": "ለተከበሩ",
+    "invitedPrefix": "ለ",
     "invalidInviteMessage": "ግብዣውን መክፈት አልተቻለም። አገናኙን ያረጋግጡ ወይም ከጋባዦቹ ጋር ይገናኙ።",
     "orthodoxBlessing": "በስመ አብ ወወልድ ወመንፈስ ቅዱስ አሐዱ አምላክ አሜን",
     "invitationHeading": "የሰርግ ጥሪ",
@@ -44,7 +44,7 @@
   "en": {
     "langSwitchLabel": "አማርኛ",
     "envelopeTapPrompt": "Tap the wax seal to open invitation",
-    "invitedPrefix": "Dear",
+    "invitedPrefix": "To",
     "invalidInviteMessage": "This invitation could not be loaded. Check the link or contact the hosts.",
     "orthodoxBlessing": "In the Name of the Father, the Son, and the Holy Spirit, One God. Amen.",
     "invitationHeading": "Wedding Invitation",

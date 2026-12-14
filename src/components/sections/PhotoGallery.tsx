@@ -13,12 +13,14 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
 
   return (
-    <section className="space-y-5">
-      <h2 className="text-center text-2xl font-bold text-[#2C241E] font-ethiopic">
+    <section className="relative isolate space-y-5">
+      <FloralCorner className="-left-3 -top-5" />
+      <FloralCorner className="-bottom-5 -right-3 rotate-180" />
+      <h2 className="relative z-10 text-center text-2xl font-bold text-[#2C241E] font-ethiopic">
         {heading}
       </h2>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="relative z-10 grid grid-cols-2 gap-3">
         {WEDDING_CONFIG.galleryImages.map((src, idx) => (
           <button
             key={src}
@@ -62,5 +64,42 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
         </div>
       )}
     </section>
+  );
+}
+
+function FloralCorner({ className }: { className: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 120 120"
+      className={`pointer-events-none absolute z-0 h-20 w-20 opacity-90 drop-shadow-sm sm:h-24 sm:w-24 ${className}`}
+    >
+      {/* Eucalyptus sprigs */}
+      <g fill="none" stroke="#627b5b" strokeWidth="2" strokeLinecap="round">
+        <path d="M12 105Q39 69 87 25M22 97Q32 74 28 54M39 79Q57 76 69 61M57 59Q56 41 47 31M73 42Q90 44 101 33" />
+      </g>
+      <g fill="#8da083" stroke="#627b5b" strokeWidth="1">
+        <ellipse cx="27" cy="57" rx="5" ry="10" transform="rotate(-18 27 57)" />
+        <ellipse cx="61" cy="69" rx="5" ry="10" transform="rotate(62 61 69)" />
+        <ellipse cx="46" cy="33" rx="5" ry="10" transform="rotate(-32 46 33)" />
+        <ellipse cx="96" cy="37" rx="5" ry="10" transform="rotate(58 96 37)" />
+      </g>
+      {/* Blush peony and garden rose */}
+      <g transform="translate(68 82)">
+        <circle r="22" fill="#cf7887" />
+        <circle cx="-8" cy="-5" r="11" fill="#f0b9c0" />
+        <circle cx="7" cy="-8" r="10" fill="#f6d4d2" />
+        <circle cx="8" cy="7" r="11" fill="#e49aa5" />
+        <circle cx="-7" cy="9" r="9" fill="#f4c5c7" />
+        <circle r="4" fill="#ba8445" />
+      </g>
+      <g transform="translate(98 59) scale(.68)">
+        <circle r="20" fill="#e2a0a5" />
+        <circle cx="-7" cy="-5" r="10" fill="#fae0d6" />
+        <circle cx="7" cy="-4" r="9" fill="#f2c4c1" />
+        <circle cx="2" cy="8" r="9" fill="#c97482" />
+        <path d="M-3 0q8-9 11 0-2 7-8 7-5-2-1-6" fill="none" stroke="#a95165" strokeWidth="2" />
+      </g>
+    </svg>
   );
 }

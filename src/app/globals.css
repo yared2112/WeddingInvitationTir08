@@ -6,6 +6,10 @@
   --bg-tint: #fdf6e9;
   --text-primary: #2b2118;
   --text-muted: #6b5b4e;
+  --text-contrast: #342018;
+  --surface-paper: rgba(255, 252, 245, 0.94);
+  --surface-raised: rgba(255, 255, 255, 0.97);
+  --border-paper: rgba(132, 91, 41, 0.24);
   --accent-gold: #d4a017;
   --accent-gold-light: #f7e7b4;
   --accent-crimson: #9e1b32;
@@ -15,15 +19,44 @@
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  background-image:
-    radial-gradient(
-      circle at top right,
-      rgba(212, 160, 23, 0.12),
-      transparent 45%
-    ),
-    radial-gradient(
-      circle at bottom left,
-      rgba(158, 27, 50, 0.06),
-      transparent 45%
-    );
+  background-image: url("/images/wedding-background-mobile.webp");
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* Keep long-form invitation content readable over the detailed photo backdrop. */
+.invitation-content {
+  color: var(--text-contrast);
+}
+
+.invitation-content > section {
+  border: 1px solid var(--border-paper);
+  border-radius: 1.5rem;
+  background: var(--surface-paper);
+  padding: 1.35rem;
+  box-shadow: 0 12px 32px rgba(55, 33, 20, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.invitation-content > header {
+  border: 1px solid var(--border-paper);
+  border-radius: 9999px;
+  background: var(--surface-raised);
+  box-shadow: 0 6px 20px rgba(55, 33, 20, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+@media (min-width: 640px) {
+  .invitation-content > section {
+    padding: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    background-image: url("/images/wedding-background-desktop.webp");
+    background-position: center center;
+  }
 }
