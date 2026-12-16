@@ -24,9 +24,11 @@ export default function WaxSealSvg({ monogram }: WaxSealSvgProps) {
         </linearGradient>
       </defs>
 
-      {/* Organic irregular outer wax silhouette */}
-      <path
-        d="M60,4 C73,3 85,9 95,17 C105,25 114,36 116,50 C118,64 113,78 105,90 C97,102 85,112 71,115 C57,118 42,115 30,107 C18,99 8,87 5,73 C2,59 6,44 14,32 C22,20 33,10 47,6 C51,5 56,4 60,4 Z"
+      {/* Perfect circular outer wax silhouette */}
+      <circle
+        cx="60"
+        cy="60"
+        r="56"
         fill="url(#waxBody)"
         stroke="url(#goldRim)"
         strokeWidth="2.5"
@@ -45,7 +47,7 @@ export default function WaxSealSvg({ monogram }: WaxSealSvgProps) {
       <circle
         cx="60"
         cy="60"
-        r="39"
+        r="37"
         fill="none"
         stroke="url(#goldRim)"
         strokeWidth="1"

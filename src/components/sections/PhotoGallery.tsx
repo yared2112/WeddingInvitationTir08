@@ -4,7 +4,13 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 
-const galleryImages = ["Img0.jpg", "Img1.jpg", "Img2.jpg", "Img3.jpg", "Img4.jpg"];
+const galleryImages = [
+  "Img0.jpg",
+  "Img1.jpg",
+  "Img2.jpg",
+  "Img3.jpg",
+  "Img4.jpg",
+];
 
 interface PhotoGalleryProps {
   heading: string;
@@ -40,7 +46,8 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
             const endX = event.changedTouches[0]?.clientX;
             if (startX === null || endX === undefined) return;
             const delta = endX - startX;
-            if (Math.abs(delta) > 45) showPhoto(activeIndex + (delta < 0 ? 1 : -1));
+            if (Math.abs(delta) > 45)
+              showPhoto(activeIndex + (delta < 0 ? 1 : -1));
             touchStartX.current = null;
           }}
         >
@@ -80,7 +87,10 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
           </span>
         </div>
 
-        <div className="mt-4 flex items-center justify-center gap-2.5" aria-label="Choose a photo">
+        <div
+          className="mt-4 flex items-center justify-center gap-2.5"
+          aria-label="Choose a photo"
+        >
           {galleryImages.map((filename, idx) => (
             <button
               key={filename}
@@ -108,7 +118,10 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
           >
             <X className="h-6 w-6" />
           </button>
-          <div className="relative h-[80vh] w-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
+          <div
+            className="relative h-[80vh] w-full max-w-5xl"
+            onClick={(event) => event.stopPropagation()}
+          >
             <Image
               src={selectedPhoto}
               alt="Enlarged couple photo"
