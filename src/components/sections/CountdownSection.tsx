@@ -5,7 +5,6 @@ import { CalendarPlus, Hand } from "lucide-react";
 import { motion } from "framer-motion";
 import { Lang } from "@/src/types/wedding";
 import { WEDDING_CONFIG } from "@/src/data/weddingConfig";
-import { downloadEventIcs } from "@/src/lib/calendarIcs";
 
 interface CountdownSectionProps {
   lang: Lang;
@@ -21,7 +20,6 @@ interface CountdownSectionProps {
 
 export default function CountdownSection({
   lang,
-  heading,
   addCalendarBtn,
   labels,
 }: CountdownSectionProps) {
@@ -43,7 +41,7 @@ export default function CountdownSection({
     const targetMs = new Date(WEDDING_CONFIG.targetDateIso).getTime();
 
     const updateTimer = () => {
-      const now = Date.now();
+      // const now = Date.now();
       const diff = Math.max(0, targetMs - Date.now());
       setTimeLeft({
         days: Math.floor(diff / (1000 * 60 * 60 * 24)),
@@ -98,6 +96,19 @@ export default function CountdownSection({
   const stopScratch = () => {
     isScratching.current = false;
   };
+
+  const event = WEDDING_CONFIG.events[0];
+  const calendarDates = `${formatCalendarDate(event.start_iso)}/${formatCalendarDate(event.end_iso)}`;
+  const calendarTitle = `${WEDDING_CONFIG.coupleNames[lang]} - ${lang === "am" ? event.title_am : event.title_en}`;
+  const calendarLocation = `${lang === "am" ? event.venue_am : event.venue_en}, ${lang === "am" ? event.address_am : event.address_en}`;
+  const calendarUrl = new URL("https://calendar.google.com/calendar/render");
+  calendarUrl.search = new URLSearchParams({
+    action: "TEMPLATE",
+    text: calendarTitle,
+    dates: calendarDates,
+    details: `${lang === "am" ? event.title_am : event.title_en}\nGoogle Maps: ${event.map_url}`,
+    location: calendarLocation,
+  }).toString();
 
   return (
     <section className="relative overflow-hidden rounded-3xl border border-[#d6bd8a]/60 bg-[#fffaf1]/95 p-6 text-center text-[#402b27] shadow-[0_22px_55px_rgba(68,35,35,0.16)] backdrop-blur-sm sm:p-8">
@@ -273,17 +284,25 @@ export default function CountdownSection({
             </div>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => downloadEventIcs(WEDDING_CONFIG.events[0], lang)}
+        <a
+          href={calendarUrl.toString()}
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#b9914c]/60 bg-[#fff8e8] px-4 py-3 text-sm font-semibold text-[#704e1c] shadow-sm transition hover:bg-[#f8edcf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e1b32]"
         >
           <CalendarPlus className="h-4 w-4" />
           <span>{addCalendarBtn}</span>
-        </button>
+        </a>
       </div>
     </section>
   );
+}
+
+function formatCalendarDate(isoDate: string): string {
+  return new Date(isoDate)
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}/, "");
 }
 
 function FloralCorners() {

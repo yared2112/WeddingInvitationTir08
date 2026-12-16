@@ -27,6 +27,7 @@ export default function HeroSection({
 }: HeroSectionProps) {
   const blessing = useAnimationControls();
   const guest = useAnimationControls();
+  const heroImage = useAnimationControls();
   const title = useAnimationControls();
 
   useEffect(() => {
@@ -35,12 +36,17 @@ export default function HeroSection({
     const sequence = async () => {
       await blessing.start({
         opacity: 1,
-        y: 0,
+        y: -10,
+        scale: 1,
         filter: "blur(0px)",
-        transition: { duration: 1 },
+        transition: { duration: 2.6, ease: [0.22, 1, 0.36, 1] },
       });
       if (cancelled) return;
+      await new Promise((resolve) => setTimeout(resolve, 1400));
+      if (cancelled) return;
       await guest.start("stitched");
+      if (cancelled) return;
+      await heroImage.start("visible");
       if (cancelled) return;
       await title.start("visible");
     };
@@ -48,12 +54,12 @@ export default function HeroSection({
     return () => {
       cancelled = true;
     };
-  }, [isVisible, blessing, guest, title]);
+  }, [isVisible, blessing, guest, heroImage, title]);
 
   return (
     <section className="space-y-6 text-center">
       <motion.p
-        initial={{ opacity: 0, y: 14, filter: "blur(5px)" }}
+        initial={{ opacity: 0, y: 20, scale: 0.94, filter: "blur(5px)" }}
         animate={blessing}
         className="text-xs font-semibold tracking-wide text-[#8C6D1F] font-ethiopic sm:text-sm"
       >
@@ -68,19 +74,33 @@ export default function HeroSection({
             opacity: 1,
             y: 0,
             scale: 1,
-            transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 1.7, ease: [0.22, 1, 0.36, 1] },
           },
         }}
         className="relative mx-auto mt-6 aspect-5/5 w-full max-w-sm overflow-hidden rounded-2xl border-4 border-[#c5a66d]/60 px-7 py-8 shadow-[0_8px_24px_rgba(74,45,28,0.18)] sm:min-h-64 sm:py-10"
       >
-        <Image
-          src={WEDDING_CONFIG.heroImage}
-          alt=""
-          fill
-          sizes="(max-width: 640px) 80vw, 416px"
-          className="object-cover object-[center_62%]"
+        <motion.div
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={heroImage}
+          variants={{
+            visible: {
+              opacity: 1,
+              scale: 1,
+              transition: { duration: 2.4, ease: [0.22, 1, 0.36, 1] },
+            },
+          }}
+          className="absolute inset-0"
           aria-hidden="true"
-        />
+        >
+          <Image
+            src={WEDDING_CONFIG.heroImage}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 80vw, 416px"
+            className="object-cover object-[center_62%]"
+            aria-hidden="true"
+          />
+        </motion.div>
         <div className="absolute inset-0 bg-linear-to-r from-[#211714]/55 via-[#211714]/25 to-[#211714]/45" />
         <div className="relative z-10 rounded-xl bg-[#fffaf0]/60 px-3 py-1 shadow-sm backdrop-blur-[1px]">
           <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#563718] sm:text-[14px]">
@@ -93,7 +113,7 @@ export default function HeroSection({
             variants={{
               stitched: {
                 clipPath: "inset(0 0% 0 0)",
-                transition: { delay: 0.18, duration: 0.9, ease: "easeOut" },
+                transition: { delay: 0.4, duration: 1.8, ease: "easeOut" },
               },
             }}
             aria-label={guestName}
@@ -112,7 +132,7 @@ export default function HeroSection({
             opacity: 1,
             y: 0,
             scale: 1,
-            transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 1.8, ease: [0.22, 1, 0.36, 1] },
           },
         }}
         className="relative mx-auto max-w-2xl overflow-hidden rounded-4xl border border-[#c69b4a]/40 bg-[linear-gradient(145deg,rgba(255,253,248,0.97),rgba(250,239,220,0.92))] px-5 py-7 shadow-[0_18px_48px_rgba(75,39,25,0.14)] sm:px-9 sm:py-9"
