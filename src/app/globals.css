@@ -26,6 +26,12 @@ body {
   background-repeat: no-repeat;
 }
 
+.english-typography { font-family: var(--font-dm-sans), sans-serif; }
+.english-typography :is(h1, h2, h3) { font-family: var(--font-cormorant), serif; }
+.english-typography .font-ethiopic { font-family: var(--font-dm-sans), sans-serif; }
+.font-cormorant { font-family: var(--font-cormorant), serif; }
+.font-great-vibes { font-family: var(--font-great-vibes), cursive; }
+
 /* Keep long-form invitation content readable over the detailed photo backdrop. */
 .invitation-content {
   color: var(--text-contrast);

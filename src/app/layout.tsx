@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Noto_Sans_Ethiopic } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Great_Vibes, Noto_Sans_Ethiopic } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-cormorant",
+  weight: ["400", "500", "600", "700"],
 });
+
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const greatVibes = Great_Vibes({ subsets: ["latin"], variable: "--font-great-vibes", weight: "400" });
 
 const ethiopic = Noto_Sans_Ethiopic({
   subsets: ["ethiopic"],
@@ -41,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="am" className={`${playfair.variable} ${ethiopic.variable}`}>
+    <html lang="am" className={`${cormorant.variable} ${dmSans.variable} ${greatVibes.variable} ${ethiopic.variable}`}>
       <body className="bg-[#FFFDF8] text-[#2B2118] antialiased selection:bg-[#D4A017]/20">
         {children}
       </body>

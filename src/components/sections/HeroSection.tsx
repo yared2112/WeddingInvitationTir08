@@ -96,6 +96,7 @@ export default function HeroSection({
             src={WEDDING_CONFIG.heroImage}
             alt=""
             fill
+            priority
             sizes="(max-width: 640px) 80vw, 416px"
             className="object-cover object-[center_62%]"
             aria-hidden="true"
@@ -117,7 +118,7 @@ export default function HeroSection({
               },
             }}
             aria-label={guestName}
-            className={`relative text-base font-semibold leading-snug text-[#38242a] sm:text-lg ${lang === "am" ? "font-ethiopic" : "font-serif"}`}
+            className={`relative text-base font-semibold leading-snug text-[#38242a] sm:text-lg ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
           >
             {guestName}
           </motion.p>
@@ -138,11 +139,11 @@ export default function HeroSection({
         className="relative mx-auto max-w-2xl overflow-hidden rounded-4xl border border-[#c69b4a]/40 bg-[linear-gradient(145deg,rgba(255,253,248,0.97),rgba(250,239,220,0.92))] px-5 py-7 shadow-[0_18px_48px_rgba(75,39,25,0.14)] sm:px-9 sm:py-9"
       >
         <div className="pointer-events-none absolute inset-2 rounded-3xl border border-[#c69b4a]/25" />
-        <p className="relative text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8B1E24] font-ethiopic sm:text-xs">
+        <p className={`relative text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8B1E24] sm:text-xs ${lang === "am" ? "font-ethiopic" : "font-great-vibes text-lg normal-case tracking-normal sm:text-xl"}`}>
           {invitationHeading}
         </p>
         <h1
-          className={`relative mx-auto mt-3 max-w-xl text-3xl font-bold leading-tight text-[#43242b] sm:text-5xl ${lang === "am" ? "font-ethiopic" : "font-serif"}`}
+          className={`relative mx-auto mt-3 max-w-xl text-3xl font-bold leading-tight text-[#43242b] sm:text-5xl ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
         >
           {WEDDING_CONFIG.programTitle[lang]}
         </h1>

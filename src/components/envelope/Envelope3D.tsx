@@ -4,8 +4,10 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import WaxSealSvg from "./WaxSealSvg";
 import { WEDDING_CONFIG } from "@/src/data/weddingConfig";
+import { Lang } from "@/src/types/wedding";
 
 interface Envelope3DProps {
+  lang: Lang;
   isOpen: boolean;
   guestName: string;
   tapPrompt: string;
@@ -15,6 +17,7 @@ interface Envelope3DProps {
 }
 
 export default function Envelope3D({
+  lang,
   isOpen,
   guestName,
   tapPrompt,
@@ -43,7 +46,7 @@ export default function Envelope3D({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.04, filter: "blur(4px)" }}
           transition={{ duration: 0.65, ease: "easeInOut", delay: 0.2 }}
-          className="fixed inset-0 z-50 flex h-dvh flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#FFFDF8_0%,#F6E6C6_100%)] px-0 select-none sm:px-4"
+          className={`fixed inset-0 z-50 flex h-dvh flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#FFFDF8_0%,#F6E6C6_100%)] px-0 select-none sm:px-4 ${lang === "en" ? "english-typography" : ""}`}
         >
           {/* 3D Perspective Container */}
           <div
@@ -74,7 +77,7 @@ export default function Envelope3D({
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9E1B32]">
                 {invitedPrefix}
               </span>
-              <h2 className="mt-2 text-xl sm:text-2xl font-bold text-[#2B2118] font-ethiopic leading-snug">
+              <h2 className={`mt-2 text-xl sm:text-2xl font-bold text-[#2B2118] leading-snug ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}>
                 {guestName}
               </h2>
               <div className="my-3 h-0.5 w-20 bg-linear-to-r from-transparent via-[#D4A017] to-transparent" />

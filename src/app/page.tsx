@@ -160,6 +160,7 @@ function InvitationExperience() {
 
       {/* 3D Clickable Wax-Seal Envelope */}
       <Envelope3D
+        lang={lang}
         isOpen={envelopeOpen}
         guestName={currentGuestName}
         tapPrompt={t.envelopeTapPrompt}
@@ -168,7 +169,7 @@ function InvitationExperience() {
         onComplete={() => setEnvelopeOpen(true)}
       />
       {/* Sticky Top Control Bar */}
-      <div className="invitation-content">
+      <div className={`invitation-content ${lang === "en" ? "english-typography" : ""}`}>
       <TopControlBar
         lang={lang}
         onToggleLang={() => setLang(lang === "am" ? "en" : "am")}
