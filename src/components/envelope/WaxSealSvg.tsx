@@ -8,7 +8,7 @@ export default function WaxSealSvg({ monogram }: WaxSealSvgProps) {
   return (
     <svg
       viewBox="0 0 120 120"
-      className="h-24 w-24 drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]"
+      className="h-[clamp(5.5rem,24vw,7.5rem)] w-[clamp(5.5rem,24vw,7.5rem)] drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]"
       aria-hidden="true"
     >
       <defs>

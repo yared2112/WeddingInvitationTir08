@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { X } from "lucide-react";
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
-import { WEDDING_CONFIG } from "@/src/data/weddingConfig";
+
+const galleryImages = ["Img0.jpg", "Img1.jpg", "Img2.jpg", "Img3.jpg", "Img4.jpg"];
 
 interface PhotoGalleryProps {
   heading: string;
@@ -11,6 +12,14 @@ interface PhotoGalleryProps {
 
 export default function PhotoGallery({ heading }: PhotoGalleryProps) {
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const showPhoto = (index: number) => {
+    setActiveIndex((index + galleryImages.length) % galleryImages.length);
+  };
+
+  const activePhoto = `/images/${galleryImages[activeIndex]}`;
 
   return (
     <section className="relative isolate space-y-5">
@@ -20,24 +29,69 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
         {heading}
       </h2>
 
-      <div className="relative z-10 grid grid-cols-2 gap-3">
-        {WEDDING_CONFIG.galleryImages.map((src, idx) => (
+      <div className="relative z-10 mx-auto w-full max-w-2xl">
+        <div
+          className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#C59B27]/35 bg-[#E8DCC8] shadow-md sm:rounded-3xl"
+          onTouchStart={(event) => {
+            touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(event) => {
+            const startX = touchStartX.current;
+            const endX = event.changedTouches[0]?.clientX;
+            if (startX === null || endX === undefined) return;
+            const delta = endX - startX;
+            if (Math.abs(delta) > 45) showPhoto(activeIndex + (delta < 0 ? 1 : -1));
+            touchStartX.current = null;
+          }}
+        >
           <button
-            key={src}
             type="button"
-            onClick={() => setSelectedPhoto(src)}
-            className="group relative aspect-3/4 overflow-hidden rounded-2xl border border-[#C59B27]/30 bg-[#E8DCC8] shadow-sm focus:outline-none"
+            onClick={() => setSelectedPhoto(activePhoto)}
+            aria-label={`Open photo ${activeIndex + 1} of ${galleryImages.length}`}
+            className="absolute inset-0 z-0 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-white"
           >
             <Image
-              src={src}
-              alt={`Couple moment ${idx + 1}`}
-              loading="lazy"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              src={activePhoto}
+              alt={`Couple moment ${activeIndex + 1}`}
+              priority={activeIndex === 0}
+              className="object-cover transition duration-500 group-hover:scale-[1.02]"
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes="(max-width: 768px) 100vw, 672px"
             />
           </button>
-        ))}
+          <button
+            type="button"
+            onClick={() => showPhoto(activeIndex - 1)}
+            aria-label="Previous photo"
+            className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-white shadow-lg backdrop-blur-sm transition hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-4 sm:h-12 sm:w-12"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          <button
+            type="button"
+            onClick={() => showPhoto(activeIndex + 1)}
+            aria-label="Next photo"
+            className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/40 text-white shadow-lg backdrop-blur-sm transition hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-4 sm:h-12 sm:w-12"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+          <span className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full bg-black/50 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+            {activeIndex + 1} / {galleryImages.length}
+          </span>
+        </div>
+
+        <div className="mt-4 flex items-center justify-center gap-2.5" aria-label="Choose a photo">
+          {galleryImages.map((filename, idx) => (
+            <button
+              key={filename}
+              type="button"
+              onClick={() => showPhoto(idx)}
+              aria-label={`Show photo ${idx + 1}`}
+              aria-current={activeIndex === idx ? "true" : undefined}
+              className={`rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E1B32] ${activeIndex === idx ? "h-2.5 w-7 bg-[#9E1B32]" : "h-2.5 w-2.5 bg-[#C59B27]/55 hover:bg-[#9E1B32]/70"}`}
+            />
+          ))}
+        </div>
       </div>
 
       {/* Full-Screen Lightbox Modal */}
@@ -54,13 +108,15 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
           >
             <X className="h-6 w-6" />
           </button>
-          <Image
-            src={selectedPhoto}
-            alt="Enlarged couple photo"
-            className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl"
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
+          <div className="relative h-[80vh] w-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
+            <Image
+              src={selectedPhoto}
+              alt="Enlarged couple photo"
+              className="rounded-xl object-contain shadow-2xl"
+              fill
+              sizes="100vw"
+            />
+          </div>
         </div>
       )}
     </section>
@@ -98,7 +154,12 @@ function FloralCorner({ className }: { className: string }) {
         <circle cx="-7" cy="-5" r="10" fill="#fae0d6" />
         <circle cx="7" cy="-4" r="9" fill="#f2c4c1" />
         <circle cx="2" cy="8" r="9" fill="#c97482" />
-        <path d="M-3 0q8-9 11 0-2 7-8 7-5-2-1-6" fill="none" stroke="#a95165" strokeWidth="2" />
+        <path
+          d="M-3 0q8-9 11 0-2 7-8 7-5-2-1-6"
+          fill="none"
+          stroke="#a95165"
+          strokeWidth="2"
+        />
       </g>
     </svg>
   );

@@ -32,7 +32,7 @@ export default function Envelope3D({
     // Let the card remain fully visible for four seconds before revealing the page.
     setTimeout(() => {
       onComplete();
-    }, 5600);
+    }, 3600);
   };
 
   return (
@@ -43,14 +43,8 @@ export default function Envelope3D({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.04, filter: "blur(4px)" }}
           transition={{ duration: 0.65, ease: "easeInOut", delay: 0.2 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_center,#FFFDF8_0%,#F6E6C6_100%)] px-4 select-none"
+          className="fixed inset-0 z-50 flex h-dvh flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#FFFDF8_0%,#F6E6C6_100%)] px-0 select-none sm:px-4"
         >
-          {/* Top Orthodox Blessing */}
-          <p className="mb-6 text-center text-xs sm:text-sm font-semibold tracking-widest text-[#9E1B32] font-ethiopic">
-            ✝ {WEDDING_CONFIG.coupleNames.am} • {WEDDING_CONFIG.coupleNames.en}{" "}
-            ✝
-          </p>
-
           {/* 3D Perspective Container */}
           <div
             onClick={handleOpen}
@@ -60,22 +54,22 @@ export default function Envelope3D({
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") handleOpen();
             }}
-            className="relative w-full max-w-md aspect-4/3 cursor-pointer focus:outline-none"
+            className="absolute inset-0 h-full w-full cursor-pointer focus:outline-none sm:relative sm:inset-auto sm:aspect-4/3 sm:h-auto sm:max-w-md"
             style={{ perspective: "1400px" }}
           >
             {/* Envelope Back Base */}
-            <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-[#FFFDF9] to-[#F7EBD5] shadow-[0_20px_50px_rgba(140,109,31,0.22)] border-2 border-[#D4A017]/60" />
+            <div className="absolute inset-0 rounded-none border-2 border-[#D4A017]/60 bg-linear-to-br from-[#FFFDF9] to-[#F7EBD5] shadow-[0_20px_50px_rgba(140,109,31,0.22)] sm:rounded-2xl" />
 
             {/* Inner Invitation Card Sliding Out */}
             <motion.div
               initial={{ y: 0 }}
-              animate={animating ? { y: -115, scale: 1.03 } : { y: 0 }}
+              animate={animating ? { y: "-55%", scale: 1.02 } : { y: 0 }}
               transition={{
                 delay: 0.8,
                 duration: 1.35,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="absolute inset-x-5 top-4 bottom-4 z-10 flex flex-col items-center justify-center rounded-xl bg-white p-6 text-center shadow-lg border border-[#D4A017]/50"
+              className="absolute inset-x-5 top-[12%] bottom-[12%] z-10 flex flex-col items-center justify-center rounded-xl border border-[#D4A017]/50 bg-white p-6 text-center shadow-lg"
             >
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9E1B32]">
                 {invitedPrefix}
@@ -91,7 +85,7 @@ export default function Envelope3D({
 
             {/* Front Left, Right & Bottom Pocket Flaps */}
             <div
-              className="absolute inset-0 z-20 rounded-2xl bg-linear-to-b from-[#FDF5E6] to-[#F2DFBA] pointer-events-none"
+              className="pointer-events-none absolute inset-0 z-20 rounded-none bg-linear-to-b from-[#FDF5E6] to-[#F2DFBA] sm:rounded-2xl"
               style={{
                 clipPath: "polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%)",
               }}
@@ -118,10 +112,19 @@ export default function Envelope3D({
               style={{
                 transformOrigin: "top center",
                 transformStyle: "preserve-3d",
+                backfaceVisibility: "hidden",
                 clipPath: "polygon(0 0, 100% 0, 50% 58%)",
               }}
               className="absolute inset-0 rounded-t-2xl bg-linear-to-b from-[#F5E4C3] to-[#E9CE9A] shadow-md pointer-events-none"
-            />
+            >
+              <div
+                className="absolute inset-0 bg-linear-to-b from-[#E8D2AA] to-[#D7BC8C]"
+                style={{
+                  transform: "rotateX(180deg)",
+                  backfaceVisibility: "hidden",
+                }}
+              />
+            </motion.div>
 
             {/* Clickable Wax Seal Button */}
             <motion.div
@@ -145,7 +148,7 @@ export default function Envelope3D({
           <motion.p
             animate={{ opacity: [0.7, 1, 0.7] }}
             transition={{ repeat: Infinity, duration: 2 }}
-            className="mt-8 rounded-full border border-[#845b29]/30 bg-[#fffdf8]/95 px-5 py-2 text-center text-sm font-bold text-[#56370f] shadow-lg backdrop-blur-md font-ethiopic"
+            className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-4 right-4 z-40 mt-0 rounded-full border border-[#845b29]/30 bg-[#fffdf8]/95 px-5 py-3 text-center text-sm font-bold text-[#56370f] shadow-lg backdrop-blur-md font-ethiopic sm:static sm:mt-8 sm:px-5 sm:py-2"
           >
             {tapPrompt}
           </motion.p>
