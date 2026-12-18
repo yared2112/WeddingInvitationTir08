@@ -61,7 +61,7 @@ export default function HeroSection({
       <motion.p
         initial={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
         animate={blessing}
-        className="px-5 pt-7 text-xs font-semibold tracking-wide text-[#8C6D1F] font-ethiopic sm:pt-9 sm:text-sm"
+        className="px-5 pt-[clamp(24px,6vh,56px)] text-xs font-semibold tracking-wide text-[#8C6D1F] font-ethiopic sm:text-sm"
       >
         {orthodoxBlessing}
       </motion.p>
@@ -139,7 +139,7 @@ export default function HeroSection({
             transition: { duration: 1.8, ease: [0.22, 1, 0.36, 1] },
           },
         }}
-        className="relative mx-auto max-w-2xl px-5 pb-8 pt-5 sm:px-8 sm:pb-10"
+        className="relative mx-auto max-w-2xl px-5 pb-[clamp(24px,6vh,56px)] pt-5 sm:px-8"
       >
         <h1
           className={`mx-auto max-w-xl text-3xl font-bold leading-tight text-[#43242b] sm:text-5xl ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
