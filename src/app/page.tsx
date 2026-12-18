@@ -239,6 +239,7 @@ function InvitationExperience() {
           blessings={blessings}
           heading={t.blessingWallHeading}
           emptyText={t.blessingWallEmpty}
+          lang={lang}
         />
       </div>
       </div>
@@ -248,7 +249,20 @@ function InvitationExperience() {
 
 export default function Page() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#171310]" />}>
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#fffdf8] px-6 text-center text-[#2b2118]">
+          <section
+            role="status"
+            className="max-w-md rounded-3xl border border-[#c59b27]/50 bg-[#fffaf0] px-8 py-10 shadow-xl"
+          >
+            <p className="font-ethiopic text-sm text-[#8c6d1f]">የሰርግ ግብዣ</p>
+            <h1 className="mt-2 text-2xl font-bold">Wedding Invitation</h1>
+            <p className="mt-3 text-sm text-[#6b5b4e]">Please wait while your invitation opens.</p>
+          </section>
+        </main>
+      }
+    >
       <InvitationExperience />
     </Suspense>
   );

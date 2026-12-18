@@ -32,10 +32,10 @@ export default function Envelope3D({
     setAnimating(true);
     onTriggerAudio();
 
-    // Let the card remain fully visible for four seconds before revealing the page.
+    // Keep the envelope reveal to two seconds.
     setTimeout(() => {
       onComplete();
-    }, 3600);
+    }, 2000);
   };
 
   return (
@@ -68,8 +68,8 @@ export default function Envelope3D({
               initial={{ y: 0 }}
               animate={animating ? { y: "-55%", scale: 1.02 } : { y: 0 }}
               transition={{
-                delay: 0.8,
-                duration: 1.35,
+                delay: 0.3,
+                duration: 1.2,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="absolute inset-x-5 top-[12%] bottom-[12%] z-10 flex flex-col items-center justify-center rounded-xl border border-[#D4A017]/50 bg-white p-6 text-center shadow-lg"

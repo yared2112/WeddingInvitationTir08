@@ -46,6 +46,24 @@ body {
   backdrop-filter: blur(8px);
 }
 
+.invitation-content > .hero-section {
+  border: 0;
+  border-radius: 1.5rem;
+  background: #fffaf0;
+  padding: 0;
+  box-shadow: 0 12px 32px rgba(55, 33, 20, 0.12);
+  backdrop-filter: none;
+}
+
+.invitation-content > .gallery-section {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
 .invitation-content > header {
   border: 1px solid var(--border-paper);
   border-radius: 9999px;

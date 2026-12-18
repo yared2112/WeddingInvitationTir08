@@ -1,48 +1,65 @@
-import React from "react";
-import { MessageSquareHeart } from "lucide-react";
-import { Blessing } from "@/src/types/wedding";
+import Image from "next/image";
+import { Blessing, Lang } from "@/src/types/wedding";
+import { WEDDING_CONFIG } from "@/src/data/weddingConfig";
 
 interface BlessingWallProps {
   blessings: Blessing[];
   heading: string;
   emptyText: string;
+  lang: Lang;
 }
 
 export default function BlessingWall({
   blessings,
   heading,
   emptyText,
+  lang,
 }: BlessingWallProps) {
-  return (
-    <section className="space-y-4">
-      <div className="flex items-center justify-center gap-2">
-        <MessageSquareHeart className="h-5 w-5 text-[#8B1E24]" />
-        <h2 className="text-center text-2xl font-bold text-[#2C241E] font-ethiopic">
-          {heading}
-        </h2>
-      </div>
+  const publicBlessings = blessings.filter((item) => item.is_approved);
 
-      {blessings.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[#C59B27]/40 bg-white/60 p-6 text-center text-xs text-[#7A6B5D] font-ethiopic">
-          {emptyText}
-        </p>
+  return (
+    <section className="space-y-6 text-center">
+      <h2 className="text-2xl font-bold text-[#342018] font-ethiopic">
+        {heading}
+      </h2>
+
+      {publicBlessings.length === 0 ? (
+        <p className="py-5 text-sm text-[#6b5b4e] font-ethiopic">{emptyText}</p>
       ) : (
-        <div className="max-h-96 space-y-3 overflow-y-auto pr-1">
-          {blessings.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-2xl bg-white p-4 shadow-sm border border-[#C59B27]/25 space-y-1.5"
-            >
-              <p className="text-sm leading-relaxed text-[#2C241E] font-ethiopic">
-                “{item.message}”
+        <div className="mx-auto max-h-96 max-w-2xl divide-y divide-[#b9914c]/35 overflow-y-auto border-y border-[#b9914c]/45 px-2 text-left">
+          {publicBlessings.map((item) => (
+            <article key={item.id} className="space-y-2 py-5">
+              <p className="text-base leading-relaxed text-[#342018] font-ethiopic sm:text-lg">
+                {item.message}
               </p>
-              <p className="text-xs font-semibold text-[#8C6D1F] font-ethiopic">
-                — {item.author_name}
+              <p className="text-sm font-medium text-[#765e51] font-ethiopic">
+                {item.author_name.trim().split(/\s+/)[0]}
               </p>
-            </div>
+            </article>
           ))}
         </div>
       )}
+
+      <figure className="relative mx-auto aspect-[3/2] w-full max-w-3xl overflow-hidden rounded-xl bg-[#e9e2d7]">
+        <Image
+          src="/images/Img2.jpg"
+          alt="Henok and Yodit during their wedding ceremony"
+          fill
+          sizes="(max-width: 768px) 100vw, 768px"
+          className="object-cover object-center saturate-[.9] contrast-[.97]"
+        />
+      </figure>
+
+      <footer className="space-y-2 pb-1 pt-1">
+        <p className="font-great-vibes text-4xl text-[#7b2434]" aria-label={WEDDING_CONFIG.monogram}>
+          {WEDDING_CONFIG.monogram}
+        </p>
+        <p className="text-sm text-[#6b5b4e] font-ethiopic">
+          {lang === "am"
+            ? "ፍቅራችሁ ይባረክ፣ በደስታም ይሙላ።"
+            : "May your love be blessed and your days filled with joy."}
+        </p>
+      </footer>
     </section>
   );
 }

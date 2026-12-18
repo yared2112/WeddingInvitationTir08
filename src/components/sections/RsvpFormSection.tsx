@@ -54,7 +54,7 @@ export default function RsvpFormSection({
     ),
   );
   const [wish, setWish] = useState("");
-  const [publishWish, setPublishWish] = useState(true);
+  const [publishWish, setPublishWish] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState(false);
 
@@ -90,18 +90,18 @@ export default function RsvpFormSection({
 
       {!isEditing && guest.rsvp_status !== "pending" ? (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#1B6B43]/30 bg-[#1B6B43]/5 p-5 text-center space-y-2">
+          <div role="status" aria-live="polite" className="rounded-2xl border border-[#b9914c]/45 bg-[#fffaf0] p-5 text-center space-y-2">
             {guest.rsvp_status === "attending" ? (
               <>
-                <CheckCircle2 className="mx-auto h-9 w-9 text-[#1B6B43]" />
-                <p className="text-sm font-bold text-[#1B6B43] font-ethiopic">
+                <CheckCircle2 className="mx-auto h-9 w-9 text-[#4c6a50]" />
+                <p className="text-sm font-bold text-[#342018] font-ethiopic">
                   {copy.rsvpConfirmedTitle}
                 </p>
               </>
             ) : (
               <>
-                <HeartHandshake className="mx-auto h-9 w-9 text-[#9E1B32]" />
-                <p className="text-sm font-medium text-[#2B2118] font-ethiopic">
+                <HeartHandshake className="mx-auto h-9 w-9 text-[#765e51]" />
+                <p className="text-sm font-medium text-[#342018] font-ethiopic">
                   {copy.rsvpDeclinedMessage}
                 </p>
               </>
@@ -110,7 +110,7 @@ export default function RsvpFormSection({
             <button
               type="button"
               onClick={() => setIsEditing(true)}
-              className="mt-2 inline-block text-xs font-bold text-[#8A6812] underline hover:text-[#2B2118] font-ethiopic"
+              className="mt-2 inline-block text-sm font-semibold text-[#5a4031] underline decoration-[#b9914c]/60 underline-offset-4 hover:text-[#2B2118] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e1b32] font-ethiopic"
             >
               {copy.editRsvpBtn}
             </button>
@@ -126,7 +126,7 @@ export default function RsvpFormSection({
           />
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5" aria-busy={loading}>
           {submitError && (
             <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-semibold text-[#9E1B32] font-ethiopic">
               {copy.submitError}
@@ -134,14 +134,17 @@ export default function RsvpFormSection({
           )}
 
           {/* Attending / Declined Toggle Buttons */}
-          <div className="grid grid-cols-2 gap-3">
+          <fieldset className="grid grid-cols-2 gap-3">
+            <legend className="sr-only">{copy.rsvpHeading}</legend>
             <button
               type="button"
+              aria-pressed={status === "attending"}
+              disabled={loading}
               onClick={() => setStatus("attending")}
-              className={`rounded-xl py-3.5 px-3 text-xs sm:text-sm font-bold border transition font-ethiopic ${
+              className={`min-h-12 rounded-xl border px-3 py-3 text-sm font-semibold transition font-ethiopic focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e1b32] disabled:cursor-not-allowed disabled:opacity-70 ${
                 status === "attending"
-                  ? "bg-[#1B6B43] text-white border-[#1B6B43] shadow-md"
-                  : "bg-[#FDF6E9] text-[#2B2118] border-[#D4A017]/40 hover:bg-[#D4A017]/15"
+                  ? "border-[#9a7137] bg-[#342018] text-white"
+                  : "border-[#b9914c]/60 bg-[#fffdf8] text-[#342018] hover:bg-[#f7efdf]"
               }`}
             >
               {copy.attendingYes}
@@ -149,27 +152,31 @@ export default function RsvpFormSection({
 
             <button
               type="button"
+              aria-pressed={status === "declined"}
+              disabled={loading}
               onClick={() => setStatus("declined")}
-              className={`rounded-xl py-3.5 px-3 text-xs sm:text-sm font-bold border transition font-ethiopic ${
+              className={`min-h-12 rounded-xl border px-3 py-3 text-sm font-semibold transition font-ethiopic focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e1b32] disabled:cursor-not-allowed disabled:opacity-70 ${
                 status === "declined"
-                  ? "bg-[#9E1B32] text-white border-[#9E1B32] shadow-md"
-                  : "bg-[#FDF6E9] text-[#2B2118] border-[#D4A017]/40 hover:bg-[#D4A017]/15"
+                  ? "border-[#9a7137] bg-[#342018] text-white"
+                  : "border-[#b9914c]/60 bg-[#fffdf8] text-[#342018] hover:bg-[#f7efdf]"
               }`}
             >
               {copy.attendingNo}
             </button>
-          </div>
+          </fieldset>
 
           {/* Party Size Selector */}
           {status === "attending" && (
             <div>
-              <label className="block text-xs font-bold text-[#2B2118] mb-1.5 font-ethiopic">
+              <label htmlFor="rsvp-guest-count" className="mb-2 block text-sm font-semibold text-[#342018] font-ethiopic">
                 {copy.guestCountLabel} (Max: {guest.max_guests})
               </label>
               <select
+                id="rsvp-guest-count"
                 value={count}
+                disabled={loading}
                 onChange={(e) => setCount(Number(e.target.value))}
-                className="w-full rounded-xl border border-[#D4A017]/50 bg-[#FDF6E9] p-3 text-sm font-semibold text-[#2B2118] focus:border-[#D4A017] focus:outline-none font-ethiopic"
+                className="w-full rounded-xl border border-[#b9914c]/60 bg-[#fffdf8] p-3.5 text-base text-[#342018] focus:border-[#80592d] focus:outline-none focus:ring-2 focus:ring-[#b9914c]/30 font-ethiopic"
               >
                 {Array.from({ length: guest.max_guests }, (_, i) => i + 1).map(
                   (num) => (
@@ -184,23 +191,26 @@ export default function RsvpFormSection({
 
           {/* Optional Blessing / Congratulatory Message */}
           <div className="space-y-2">
-            <label className="block text-xs font-bold text-[#2B2118] font-ethiopic">
+            <label htmlFor="rsvp-wish" className="block text-sm font-semibold text-[#342018] font-ethiopic">
               {copy.wishLabel}
             </label>
             <textarea
-              rows={3}
+              id="rsvp-wish"
+              rows={4}
               value={wish}
+              disabled={loading}
               onChange={(e) => setWish(e.target.value)}
               placeholder={copy.wishPlaceholder}
-              className="w-full rounded-xl border border-[#D4A017]/50 bg-[#FDF6E9] p-3 text-sm text-[#2B2118] placeholder:text-[#8C7B6E] focus:border-[#D4A017] focus:outline-none font-ethiopic"
+              className="w-full rounded-xl border border-[#b9914c]/60 bg-[#fffdf8] p-3.5 text-base leading-relaxed text-[#342018] placeholder:text-[#75665b] focus:border-[#80592d] focus:outline-none focus:ring-2 focus:ring-[#b9914c]/30 font-ethiopic"
             />
             {wish.trim().length > 0 && (
               <label className="flex items-center gap-2 text-xs text-[#6B5B4E] cursor-pointer font-ethiopic">
                 <input
                   type="checkbox"
                   checked={publishWish}
+                  disabled={loading}
                   onChange={(e) => setPublishWish(e.target.checked)}
-                  className="h-4 w-4 rounded border-[#D4A017] text-[#1B6B43] focus:ring-[#D4A017]"
+                  className="h-4 w-4 rounded border-[#9a7137] accent-[#342018] focus:ring-2 focus:ring-[#b9914c]"
                 />
                 <span>{copy.publishWishCheckbox}</span>
               </label>
@@ -210,9 +220,11 @@ export default function RsvpFormSection({
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-linear-to-r from-[#D4A017] to-[#B8860B] py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(212,160,23,0.35)] transition hover:brightness-105 disabled:opacity-60 font-ethiopic"
+            className="w-full rounded-xl border border-[#342018] bg-[#342018] py-3.5 text-base font-semibold text-white transition hover:bg-[#49342a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b9914c] disabled:cursor-wait disabled:opacity-70 font-ethiopic"
           >
-            {loading ? copy.submittingBtn : copy.submitRsvpBtn}
+            <span role="status" aria-live="polite">
+              {loading ? copy.submittingBtn : copy.submitRsvpBtn}
+            </span>
           </button>
         </form>
       )}

@@ -57,17 +57,17 @@ export default function HeroSection({
   }, [isVisible, blessing, guest, heroImage, title]);
 
   return (
-    <section className="space-y-6 text-center">
+    <section className="hero-section space-y-0 overflow-hidden text-center">
       <motion.p
-        initial={{ opacity: 0, y: 20, scale: 0.94, filter: "blur(5px)" }}
+        initial={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
         animate={blessing}
-        className="text-xs font-semibold tracking-wide text-[#8C6D1F] font-ethiopic sm:text-sm"
+        className="px-5 pt-7 text-xs font-semibold tracking-wide text-[#8C6D1F] font-ethiopic sm:pt-9 sm:text-sm"
       >
-        ✝ {orthodoxBlessing} ✝
+        {orthodoxBlessing}
       </motion.p>
 
       <motion.div
-        initial={{ opacity: 0, y: 12, scale: 0.96 }}
+        initial={{ opacity: 1, y: 0, scale: 1 }}
         animate={guest}
         variants={{
           stitched: {
@@ -77,10 +77,10 @@ export default function HeroSection({
             transition: { duration: 1.7, ease: [0.22, 1, 0.36, 1] },
           },
         }}
-        className="relative mx-auto mt-6 aspect-5/5 w-full max-w-sm overflow-hidden rounded-2xl border-4 border-[#c5a66d]/60 px-7 py-8 shadow-[0_8px_24px_rgba(74,45,28,0.18)] sm:min-h-64 sm:py-10"
+        className="relative mt-6 h-[min(68vw,28rem)] min-h-64 w-full overflow-hidden sm:mt-7"
       >
         <motion.div
-          initial={{ opacity: 0, scale: 1.04 }}
+          initial={{ opacity: 1, scale: 1 }}
           animate={heroImage}
           variants={{
             visible: {
@@ -97,36 +97,39 @@ export default function HeroSection({
             alt=""
             fill
             priority
-            sizes="(max-width: 640px) 80vw, 416px"
-            className="object-cover object-[center_62%]"
+            sizes="(max-width: 640px) 100vw, 672px"
+            className="object-cover object-[center_58%]"
             aria-hidden="true"
           />
         </motion.div>
-        <div className="absolute inset-0 bg-linear-to-r from-[#211714]/55 via-[#211714]/25 to-[#211714]/45" />
-        <div className="relative z-10 rounded-xl bg-[#fffaf0]/60 px-3 py-1 shadow-sm backdrop-blur-[1px]">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#563718] sm:text-[14px]">
-            {invitedPrefix}
-          </p>
-          <div className="relative my-2 h-px bg-linear-to-r from-transparent via-[#9d762e]/70 to-transparent" />
-          <motion.p
-            initial={{ clipPath: "inset(0 100% 0 0)" }}
-            animate={guest}
-            variants={{
-              stitched: {
-                clipPath: "inset(0 0% 0 0)",
-                transition: { delay: 0.4, duration: 1.8, ease: "easeOut" },
-              },
-            }}
-            aria-label={guestName}
-            className={`relative text-base font-semibold leading-snug text-[#38242a] sm:text-lg ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
-          >
-            {guestName}
-          </motion.p>
-        </div>
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 22, scale: 0.97 }}
+        initial={{ opacity: 1, y: 0, scale: 1 }}
+        animate={guest}
+        variants={{
+          stitched: {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
+          },
+        }}
+        className="mx-auto max-w-2xl px-5 pt-6 sm:px-8 sm:pt-8"
+      >
+        <p className={`text-xs font-semibold uppercase tracking-[0.2em] text-[#8c6d1f] sm:text-sm ${lang === "am" ? "font-ethiopic" : ""}`}>
+          {invitedPrefix}
+        </p>
+        <p
+          aria-label={guestName}
+          className={`mt-2 text-lg font-semibold leading-snug text-[#38242a] sm:text-xl ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
+        >
+          {guestName}
+        </p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 1, y: 0, scale: 1 }}
         animate={title}
         variants={{
           visible: {
@@ -136,17 +139,16 @@ export default function HeroSection({
             transition: { duration: 1.8, ease: [0.22, 1, 0.36, 1] },
           },
         }}
-        className="relative mx-auto max-w-2xl overflow-hidden rounded-4xl border border-[#c69b4a]/40 bg-[linear-gradient(145deg,rgba(255,253,248,0.97),rgba(250,239,220,0.92))] px-5 py-7 shadow-[0_18px_48px_rgba(75,39,25,0.14)] sm:px-9 sm:py-9"
+        className="relative mx-auto max-w-2xl px-5 pb-8 pt-5 sm:px-8 sm:pb-10"
       >
-        <div className="pointer-events-none absolute inset-2 rounded-3xl border border-[#c69b4a]/25" />
-        <p className={`relative text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8B1E24] sm:text-xs ${lang === "am" ? "font-ethiopic" : "font-great-vibes text-lg normal-case tracking-normal sm:text-xl"}`}>
+        <h1
+          className={`mx-auto max-w-xl text-3xl font-bold leading-tight text-[#43242b] sm:text-5xl ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
+        >
+          {WEDDING_CONFIG.coupleNames[lang]}
+        </h1>
+        <p className={`mt-3 text-sm font-semibold tracking-wide text-[#8B1E24] sm:text-base ${lang === "am" ? "font-ethiopic" : "font-cormorant text-lg"}`}>
           {invitationHeading}
         </p>
-        <h1
-          className={`relative mx-auto mt-3 max-w-xl text-3xl font-bold leading-tight text-[#43242b] sm:text-5xl ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
-        >
-          {WEDDING_CONFIG.programTitle[lang]}
-        </h1>
         <div
           className="mx-auto my-4 flex max-w-xs items-center gap-3 text-[#b58b42]"
           aria-hidden="true"
