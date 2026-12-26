@@ -144,7 +144,11 @@ export default function HeroSection({
         <h1
           className={`mx-auto max-w-xl text-3xl font-bold leading-tight text-[#43242b] sm:text-5xl ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
         >
-          {WEDDING_CONFIG.coupleNames[lang]}
+          {WEDDING_CONFIG.coupleNames[lang].map((namePart) => (
+            <span key={namePart} className="block">
+              {namePart}
+            </span>
+          ))}
         </h1>
         <p className={`mt-3 text-sm font-semibold tracking-wide text-[#8B1E24] sm:text-base ${lang === "am" ? "font-ethiopic" : "font-cormorant text-lg"}`}>
           {invitationHeading}

@@ -31,11 +31,7 @@ export default function Envelope3D({
     if (animating || isOpen) return;
     setAnimating(true);
     onTriggerAudio();
-
-    // Keep the envelope reveal to two seconds.
-    setTimeout(() => {
-      onComplete();
-    }, 2000);
+    setTimeout(onComplete, 2000);
   };
 
   return (
@@ -44,117 +40,125 @@ export default function Envelope3D({
         <motion.div
           key="envelope-gatekeeper"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04, filter: "blur(4px)" }}
-          transition={{ duration: 0.65, ease: "easeInOut", delay: 0.2 }}
-          className={`fixed inset-0 z-50 flex h-dvh flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#FFFDF8_0%,#F6E6C6_100%)] px-0 select-none sm:px-4 ${lang === "en" ? "english-typography" : ""}`}
+          exit={{ opacity: 0, scale: 1.02 }}
+          transition={{ duration: 0.5, ease: "easeInOut" }}
+          className={`fixed inset-0 z-50 flex h-screen min-h-dvh w-full bg-white p-0 select-none sm:h-dvh sm:p-[3px] ${lang === "en" ? "english-typography" : ""}`}
         >
-          {/* 3D Perspective Container */}
-          <div
-            onClick={handleOpen}
-            role="button"
-            tabIndex={0}
-            aria-label={tapPrompt}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") handleOpen();
-            }}
-            className="absolute inset-0 h-full w-full cursor-pointer focus:outline-none sm:relative sm:inset-auto sm:aspect-4/3 sm:h-auto sm:max-w-md"
-            style={{ perspective: "1400px" }}
-          >
-            {/* Envelope Back Base */}
-            <div className="absolute inset-0 rounded-none border-2 border-[#D4A017]/60 bg-linear-to-br from-[#FFFDF9] to-[#F7EBD5] shadow-[0_20px_50px_rgba(140,109,31,0.22)] sm:rounded-2xl" />
-
-            {/* Inner Invitation Card Sliding Out */}
-            <motion.div
-              initial={{ y: 0 }}
-              animate={animating ? { y: "-55%", scale: 1.02 } : { y: 0 }}
-              transition={{
-                delay: 0.3,
-                duration: 1.2,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="absolute inset-x-5 top-[12%] bottom-[12%] z-10 flex flex-col items-center justify-center rounded-xl border border-[#D4A017]/50 bg-white p-6 text-center shadow-lg"
-            >
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9E1B32]">
-                {invitedPrefix}
-              </span>
-              <h2 className={`mt-2 text-xl sm:text-2xl font-bold text-[#2B2118] leading-snug ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}>
-                {guestName}
-              </h2>
-              <div className="my-3 h-0.5 w-20 bg-linear-to-r from-transparent via-[#D4A017] to-transparent" />
-              <p className="text-xs font-medium text-[#6B5B4E] font-serif italic">
-                {/* {WEDDING_CONFIG.dualDateDisplay.gregorian_en} */}
-              </p>
-            </motion.div>
-
-            {/* Front Left, Right & Bottom Pocket Flaps */}
+          <div className="relative flex h-full min-h-full w-full flex-col items-center overflow-hidden rounded-none border-0 bg-[#faf8f2] text-center text-[#342a22] sm:rounded-[25px] sm:border-[3px] sm:border-[#e6dfd3]">
             <div
-              className="pointer-events-none absolute inset-0 z-20 rounded-none bg-linear-to-b from-[#FDF5E6] to-[#F2DFBA] sm:rounded-2xl"
-              style={{
-                clipPath: "polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%)",
+              onClick={handleOpen}
+              role="button"
+              tabIndex={0}
+              aria-label={tapPrompt}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  handleOpen();
+                }
               }}
-            />
-
-            {/* Subtle Pocket Seam Highlight */}
-            <div
-              className="absolute inset-0 z-20 rounded-2xl border-b-2 border-[#D4A017]/40 pointer-events-none"
-              style={{
-                clipPath: "polygon(0 100%, 50% 54%, 100% 100%)",
-                backgroundColor: "rgba(255, 255, 255, 0.35)",
-              }}
-            />
-
-            {/* 3D Rotating Top Flap */}
-            <motion.div
-              initial={{ rotateX: 0 }}
-              animate={
-                animating
-                  ? { rotateX: 180, zIndex: 5 }
-                  : { rotateX: 0, zIndex: 30 }
-              }
-              transition={{ duration: 1.2, ease: "easeInOut" }}
-              style={{
-                transformOrigin: "top center",
-                transformStyle: "preserve-3d",
-                backfaceVisibility: "hidden",
-                clipPath: "polygon(0 0, 100% 0, 50% 58%)",
-              }}
-              className="absolute inset-0 rounded-t-2xl bg-linear-to-b from-[#F5E4C3] to-[#E9CE9A] shadow-md pointer-events-none"
+              className="absolute inset-0 flex flex-col items-center px-6 focus:outline-none"
+              style={{ perspective: "1200px" }}
             >
+              <div className="pt-[clamp(48px,10vh,128px)]">
+                <p className="text-[clamp(0.875rem,min(5.6vw,5vh),2.75rem)] font-semibold uppercase tracking-[0.12em] text-[#926d32]">
+                  {lang === "en" ? "YOU ARE INVITED" : "የሰርግ ጥሪ"}
+                </p>
+                <h1
+                  className={`mt-3 max-w-[18ch] text-[clamp(2rem,min(10vw,6vh),3.75rem)] font-normal leading-tight text-[#30271f] ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
+                >
+                  {guestName}
+                </h1>
+              </div>
+
               <div
-                className="absolute inset-0 bg-linear-to-b from-[#E8D2AA] to-[#D7BC8C]"
-                style={{
-                  transform: "rotateX(180deg)",
-                  backfaceVisibility: "hidden",
-                }}
-              />
-            </motion.div>
+                className="relative mt-auto aspect-[1.48/1] max-w-160"
+                style={{ width: "min(100vw, 40rem, 65vh)" }}
+              >
+                <div className="absolute inset-0 rounded-[11px] border-2 border-[#ddceb0] bg-[#f3e9d6]" />
+                <motion.div
+                  initial={{ y: 0 }}
+                  animate={animating ? { y: "-95%", scale: 0.98 } : { y: 0 }}
+                  transition={{
+                    delay: 0.25,
+                    duration: 1.15,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="absolute inset-x-[7%] top-[5%] bottom-[5%] z-10 flex flex-col items-center justify-center rounded-md border border-[#ddceb0] bg-[#fffdf8] px-3 text-center shadow-sm"
+                >
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#926d32]">
+                    {invitedPrefix}
+                  </span>
+                  <span
+                    className={`mt-2 text-lg font-medium leading-snug text-[#342a22] ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
+                  >
+                    {guestName}
+                  </span>
+                </motion.div>
 
-            {/* Clickable Wax Seal Button */}
-            <motion.div
-              animate={
-                animating
-                  ? { scale: 0, opacity: 0, rotate: -25 }
-                  : { scale: [1, 1.06, 1] }
-              }
-              transition={
-                animating
-                  ? { duration: 0.9, ease: "easeInOut" }
-                  : { repeat: Infinity, duration: 2.4, ease: "easeInOut" }
-              }
-              className="absolute left-1/2 top-[53%] z-40 -translate-x-1/2 -translate-y-1/2"
-            >
-              <WaxSealSvg monogram={WEDDING_CONFIG.monogram} />
-            </motion.div>
+                <motion.div
+                  initial={{ rotateX: 0 }}
+                  animate={
+                    animating
+                      ? { rotateX: 180, zIndex: 5 }
+                      : { rotateX: 0, zIndex: 30 }
+                  }
+                  transition={{ duration: 1.1, ease: "easeInOut" }}
+                  style={{
+                    transformOrigin: "top center",
+                    backfaceVisibility: "hidden",
+                    clipPath: "polygon(0 0, 100% 0, 50% 57%)",
+                  }}
+                  className="pointer-events-none absolute inset-0 z-30 rounded-t-[11px] border-t border-[#ddceb0] bg-[#ead9b9]"
+                />
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20 rounded-[11px] border-2 border-[#ddceb0] bg-[#f2e7d2]"
+                  style={{
+                    clipPath:
+                      "polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%)",
+                  }}
+                />
+                <svg
+                  viewBox="0 0 100 68"
+                  className="pointer-events-none absolute inset-0 z-30 h-full w-full"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 67 50 34 99 67"
+                    fill="none"
+                    stroke="#d5c29d"
+                    strokeWidth=".7"
+                  />
+                </svg>
+                <motion.div
+                  animate={
+                    animating
+                      ? { scale: 0, opacity: 0, rotate: -20 }
+                      : { scale: [1, 1.04, 1] }
+                  }
+                  transition={
+                    animating
+                      ? { duration: 0.7, ease: "easeInOut" }
+                      : { repeat: Infinity, duration: 2.6, ease: "easeInOut" }
+                  }
+                  className="absolute left-1/2 top-[57%] z-40 -translate-x-1/2 -translate-y-1/2 scale-[0.8]"
+                >
+                  <WaxSealSvg monogram={WEDDING_CONFIG.monogram} />
+                </motion.div>
+              </div>
+
+              <motion.p
+                animate={{ opacity: [0.82, 1, 0.82] }}
+                transition={{ repeat: Infinity, duration: 2.4 }}
+                className={`mt-auto mb-[max(clamp(24px,18vh,160px),env(safe-area-inset-bottom))] max-w-[24rem] px-2 text-[clamp(1.25rem,min(7vw,4vh),2.25rem)] italic leading-snug text-[#806334] ${lang === "am" ? "font-ethiopic not-italic" : "font-cormorant"}`}
+              >
+                {lang === "en"
+                  ? "Tap the red sealed envelope to open"
+                  : "ለመክፈት ቀዩን ክብ ይንኩ ወይም ይጫኑ"}
+              </motion.p>
+            </div>
           </div>
-
-          {/* Pulsing Tap Instruction */}
-          <motion.p
-            animate={{ opacity: [0.7, 1, 0.7] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-4 right-4 z-40 mt-0 rounded-full border border-[#845b29]/30 bg-[#fffdf8]/95 px-5 py-3 text-center text-sm font-bold text-[#56370f] shadow-lg backdrop-blur-md font-ethiopic sm:static sm:mt-8 sm:px-5 sm:py-2"
-          >
-            {tapPrompt}
-          </motion.p>
         </motion.div>
       )}
     </AnimatePresence>

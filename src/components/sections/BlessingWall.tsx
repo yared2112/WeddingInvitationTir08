@@ -9,6 +9,16 @@ interface BlessingWallProps {
   lang: Lang;
 }
 
+function getAuthorName(authorName: string, lang: Lang) {
+  const names = authorName.trim().split(/\s*\/\s*/);
+
+  if (names.length < 2) {
+    return names[0];
+  }
+
+  return lang === "am" ? names[0] : names[1];
+}
+
 export default function BlessingWall({
   blessings,
   heading,
@@ -33,7 +43,7 @@ export default function BlessingWall({
                 {item.message}
               </p>
               <p className="text-sm font-medium text-[#765e51] font-ethiopic">
-                {item.author_name.trim().split(/\s+/)[0]}
+                {getAuthorName(item.author_name, lang)}
               </p>
             </article>
           ))}

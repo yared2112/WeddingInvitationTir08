@@ -39,7 +39,7 @@ function formatIcsDate(isoString: string): string {
 }
 
 export function downloadEventIcs(event: WeddingEventItem, lang: Lang): void {
-  const title = `${WEDDING_CONFIG.coupleNames[lang]} - ${
+  const title = `${WEDDING_CONFIG.coupleNames[lang].join(" ")} - ${
     lang === "am" ? event.title_am : event.title_en
   }`;
   const location = `${lang === "am" ? event.venue_am : event.venue_en}, ${

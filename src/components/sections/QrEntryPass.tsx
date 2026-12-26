@@ -46,7 +46,11 @@ export default function QrEntryPass({
           <span>{heading}</span>
         </div>
         <p className="mt-1 text-sm font-semibold text-white/95 font-serif tracking-wide">
-          {WEDDING_CONFIG.coupleNames[lang]}
+          {WEDDING_CONFIG.coupleNames[lang].map((namePart) => (
+            <span key={namePart} className="block">
+              {namePart}
+            </span>
+          ))}
         </p>
       </div>
 

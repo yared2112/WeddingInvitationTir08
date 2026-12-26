@@ -65,7 +65,7 @@ export default function CountdownSection({
 
   const event = WEDDING_CONFIG.events[0];
   const calendarDates = `${formatCalendarDate(event.start_iso)}/${formatCalendarDate(event.end_iso)}`;
-  const calendarTitle = `${WEDDING_CONFIG.coupleNames[lang]} - ${lang === "am" ? event.title_am : event.title_en}`;
+  const calendarTitle = `${WEDDING_CONFIG.coupleNames[lang].join(" ")} - ${lang === "am" ? event.title_am : event.title_en}`;
   const calendarLocation = `${lang === "am" ? event.venue_am : event.venue_en}, ${lang === "am" ? event.address_am : event.address_en}`;
   const calendarUrl = new URL("https://calendar.google.com/calendar/render");
   calendarUrl.search = new URLSearchParams({
