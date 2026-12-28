@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Blessing, Lang } from "@/src/types/wedding";
 import { WEDDING_CONFIG } from "@/src/data/weddingConfig";
+import HYMonogram from "@/src/components/layout/HYMonogram";
 
 interface BlessingWallProps {
   blessings: Blessing[];
@@ -36,34 +37,35 @@ export default function BlessingWall({
       {publicBlessings.length === 0 ? (
         <p className="py-5 text-sm text-[#6b5b4e] font-ethiopic">{emptyText}</p>
       ) : (
-        <div className="mx-auto max-h-96 max-w-2xl divide-y divide-[#b9914c]/35 overflow-y-auto border-y border-[#b9914c]/45 px-2 text-left">
+        <div className="mx-auto max-h-96 max-w-2xl overflow-y-auto text-left">
           {publicBlessings.map((item) => (
-            <article key={item.id} className="space-y-2 py-5">
+            <blockquote key={item.id} className="editorial-quote space-y-2">
               <p className="text-base leading-relaxed text-[#342018] font-ethiopic sm:text-lg">
                 {item.message}
               </p>
               <p className="text-sm font-medium text-[#765e51] font-ethiopic">
                 {getAuthorName(item.author_name, lang)}
               </p>
-            </article>
+            </blockquote>
           ))}
         </div>
       )}
 
       <figure className="relative mx-auto aspect-[3/2] w-full max-w-3xl overflow-hidden rounded-xl bg-[#e9e2d7]">
         <Image
-          src="/images/Img2.jpg"
+          src="/images/Img0.jpg"
           alt="Henok and Yodit during their wedding ceremony"
           fill
           sizes="(max-width: 768px) 100vw, 768px"
-          className="object-cover object-center saturate-[.9] contrast-[.97]"
+          className="object-cover object-center saturate-[.82] sepia-[.06] contrast-[.96]"
         />
       </figure>
 
       <footer className="space-y-2 pb-1 pt-1">
-        <p className="font-great-vibes text-4xl text-[#7b2434]" aria-label={WEDDING_CONFIG.monogram}>
-          {WEDDING_CONFIG.monogram}
-        </p>
+        <HYMonogram
+          monogram={WEDDING_CONFIG.monogram}
+          className="mx-auto h-16 w-44 text-[#2b2118]"
+        />
         <p className="text-sm text-[#6b5b4e] font-ethiopic">
           {lang === "am"
             ? "ፍቅራችሁ ይባረክ፣ በደስታም ይሙላ።"

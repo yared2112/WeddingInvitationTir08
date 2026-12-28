@@ -37,3 +37,33 @@ export interface WeddingEventItem {
   start_iso: string; // ISO 8601 with +03:00 (EAT) for .ics calendar generation
   end_iso: string;
 }
+
+export type WeddingFamilySide = "bride" | "groom" | "both";
+
+export interface WeddingFamily {
+  id: string;
+  name: string;
+  side: WeddingFamilySide;
+  notes?: string | null;
+}
+
+export interface FamilyRepresentative {
+  user_id: string;
+  full_name: string | null;
+  role: "family_rep";
+  active: boolean;
+}
+
+export interface GuestAssignment {
+  guest_id: string;
+  assigned_to: string;
+  assigned_by?: string | null;
+  created_at?: string;
+}
+
+export interface FamilyGuestAssignment {
+  family_id: string;
+  guest_id: string;
+  assigned_by?: string | null;
+  created_at?: string;
+}

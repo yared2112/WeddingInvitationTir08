@@ -76,7 +76,7 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
             type="button"
             onClick={() => showPhoto(activeIndex - 1)}
             aria-label={activeIndex === 0 ? "Previous photo, last photo" : "Previous photo"}
-            className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white transition hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-5 sm:h-12 sm:w-12"
+            className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-white transition hover:text-[#c59b27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-5"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -84,7 +84,7 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
             type="button"
             onClick={() => showPhoto(activeIndex + 1)}
             aria-label={activeIndex === galleryImages.length - 1 ? "Next photo, first photo" : "Next photo"}
-            className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white transition hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-5 sm:h-12 sm:w-12"
+            className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-white transition hover:text-[#c59b27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-5"
           >
             <ChevronRight className="h-6 w-6" />
           </button>
@@ -101,7 +101,7 @@ export default function PhotoGallery({ heading }: PhotoGalleryProps) {
               onClick={() => showPhoto(idx)}
               aria-label={`Show photo ${idx + 1}`}
               aria-current={activeIndex === idx ? "true" : undefined}
-              className={`rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E1B32] ${activeIndex === idx ? "h-1.5 w-5 bg-[#765e51]" : "h-1.5 w-1.5 bg-[#9a8c79]/55 hover:bg-[#765e51]"}`}
+              className={`h-px transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E1B32] ${activeIndex === idx ? "w-8 bg-[#c59b27]" : "w-4 bg-[#9a8c79]/55 hover:bg-[#765e51]"}`}
             />
           ))}
         </div>

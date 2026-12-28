@@ -74,7 +74,7 @@ export default function Envelope3D({
                 className="relative mt-auto aspect-[1.48/1] max-w-160"
                 style={{ width: "min(100vw, 40rem, 65vh)" }}
               >
-                <div className="absolute inset-0 rounded-[11px] border-2 border-[#ddceb0] bg-[#f3e9d6]" />
+                <div className="envelope-paper absolute inset-0 rounded-[11px] border border-[#d8c39d]" />
                 <motion.div
                   initial={{ y: 0 }}
                   animate={animating ? { y: "-95%", scale: 0.98 } : { y: 0 }}
@@ -83,7 +83,7 @@ export default function Envelope3D({
                     duration: 1.15,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="absolute inset-x-[7%] top-[5%] bottom-[5%] z-10 flex flex-col items-center justify-center rounded-md border border-[#ddceb0] bg-[#fffdf8] px-3 text-center shadow-sm"
+                  className="envelope-paper absolute inset-x-[7%] top-[5%] bottom-[5%] z-10 flex flex-col items-center justify-center rounded-md border border-[#d8c39d] px-3 text-center"
                 >
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#926d32]">
                     {invitedPrefix}
@@ -113,7 +113,7 @@ export default function Envelope3D({
 
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-20 rounded-[11px] border-2 border-[#ddceb0] bg-[#f2e7d2]"
+                  className="envelope-paper pointer-events-none absolute inset-0 z-20 rounded-[11px] border border-[#d8c39d]"
                   style={{
                     clipPath:
                       "polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%)",

@@ -1,4 +1,5 @@
 import React from "react";
+import HYMonogram from "@/src/components/layout/HYMonogram";
 
 interface WaxSealSvgProps {
   monogram: string;
@@ -61,17 +62,13 @@ export default function WaxSealSvg({ monogram }: WaxSealSvgProps) {
         <circle cx="60" cy="25" r="1.2" fill="#F6E299" stroke="none" />
       </g>
 
-      {/* Couple Monogram */}
-      <text
-        x="60"
-        y="68"
-        textAnchor="middle"
-        fill="url(#goldRim)"
-        className="font-serif font-bold"
-        style={{ fontSize: "21px", letterSpacing: "1.5px" }}
-      >
-        {monogram}
-      </text>
+      <foreignObject x="25" y="25" width="70" height="70">
+        <HYMonogram
+          monogram={monogram}
+          variant="seal"
+          className="h-full w-full text-[#F6E299]"
+        />
+      </foreignObject>
     </svg>
   );
 }

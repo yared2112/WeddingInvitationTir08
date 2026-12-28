@@ -15,6 +15,12 @@ Generate the share page with:
 node scripts/generate-invites.mjs
 ```
 
+Regenerate the mirrored seamless invitation tile with:
+
+```bash
+npm run generate:tile
+```
+
 By default, its invitation links use `http://localhost:3000`. Open `scripts/output/share-links.html` locally to inspect the generated Telegram and WhatsApp messages. A phone or a social app crawler cannot reach your computer's `localhost`, so previews and cross-device links need a public URL or tunnel.
 
 ## Guest list

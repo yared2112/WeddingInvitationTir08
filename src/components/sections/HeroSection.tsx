@@ -98,7 +98,7 @@ export default function HeroSection({
             fill
             priority
             sizes="(max-width: 640px) 100vw, 672px"
-            className="object-cover object-[center_58%]"
+            className="object-cover object-[center_58%] saturate-[.82] sepia-[.08] contrast-[.96]"
             aria-hidden="true"
           />
         </motion.div>
@@ -142,7 +142,7 @@ export default function HeroSection({
         className="relative mx-auto max-w-2xl px-5 pb-[clamp(24px,6vh,56px)] pt-5 sm:px-8"
       >
         <h1
-          className={`mx-auto max-w-xl text-3xl font-bold leading-tight text-[#43242b] sm:text-5xl ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
+          className={`mx-auto max-w-xl text-[clamp(2.15rem,7vw,4rem)] font-semibold leading-[1.12] tracking-[.01em] text-[#43242b] ${lang === "am" ? "font-ethiopic" : "font-cormorant"}`}
         >
           {WEDDING_CONFIG.coupleNames[lang].map((namePart) => (
             <span key={namePart} className="block">
@@ -161,7 +161,7 @@ export default function HeroSection({
           ✦
           <span className="h-px flex-1 bg-linear-to-l from-transparent to-[#b58b42]/70" />
         </div>
-        <p className="relative mx-auto max-w-lg text-sm leading-relaxed text-[#5A4D41] font-ethiopic sm:text-base">
+        <p className="relative mx-auto max-w-lg text-sm leading-[1.9] tracking-[.01em] text-[#5A4D41] font-ethiopic sm:text-base">
           {invitationSubtitle}
         </p>
       </motion.div>

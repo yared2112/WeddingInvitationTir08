@@ -141,10 +141,10 @@ export default function RsvpFormSection({
               aria-pressed={status === "attending"}
               disabled={loading}
               onClick={() => setStatus("attending")}
-              className={`min-h-12 rounded-xl border px-3 py-3 text-sm font-semibold transition font-ethiopic focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e1b32] disabled:cursor-not-allowed disabled:opacity-70 ${
+              className={`min-h-12 border-b px-3 py-3 text-sm font-semibold transition font-ethiopic focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e1b32] disabled:cursor-not-allowed disabled:opacity-70 ${
                 status === "attending"
-                  ? "border-[#9a7137] bg-[#342018] text-white"
-                  : "border-[#b9914c]/60 bg-[#fffdf8] text-[#342018] hover:bg-[#f7efdf]"
+                  ? "border-[#2b2118] text-[#2b2118]"
+                  : "border-[#c59b27]/55 text-[#342018]"
               }`}
             >
               {copy.attendingYes}
@@ -155,10 +155,10 @@ export default function RsvpFormSection({
               aria-pressed={status === "declined"}
               disabled={loading}
               onClick={() => setStatus("declined")}
-              className={`min-h-12 rounded-xl border px-3 py-3 text-sm font-semibold transition font-ethiopic focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e1b32] disabled:cursor-not-allowed disabled:opacity-70 ${
+              className={`min-h-12 border-b px-3 py-3 text-sm font-semibold transition font-ethiopic focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9e1b32] disabled:cursor-not-allowed disabled:opacity-70 ${
                 status === "declined"
-                  ? "border-[#9a7137] bg-[#342018] text-white"
-                  : "border-[#b9914c]/60 bg-[#fffdf8] text-[#342018] hover:bg-[#f7efdf]"
+                  ? "border-[#2b2118] text-[#2b2118]"
+                  : "border-[#c59b27]/55 text-[#342018]"
               }`}
             >
               {copy.attendingNo}
@@ -220,7 +220,7 @@ export default function RsvpFormSection({
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl border border-[#342018] bg-[#342018] py-3.5 text-base font-semibold text-white transition hover:bg-[#49342a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b9914c] disabled:cursor-wait disabled:opacity-70 font-ethiopic"
+            className="w-full border border-[#2b2118] bg-[#2b2118] py-3.5 text-base font-semibold text-white transition hover:bg-[#49342a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b9914c] disabled:cursor-wait disabled:opacity-70 font-ethiopic"
           >
             <span role="status" aria-live="polite">
               {loading ? copy.submittingBtn : copy.submitRsvpBtn}

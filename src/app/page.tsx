@@ -23,7 +23,7 @@ import BlessingWall from "@/src/components/sections/BlessingWall";
 
 function InvitationExperience() {
   const searchParams = useSearchParams();
-  const guestCode = searchParams.get("guest")?.toLowerCase() || "";
+  const guestCode = searchParams.get("guest")?.trim() || "";
 
   const [lang, setLang] = useState<Lang>("am");
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
@@ -146,16 +146,24 @@ function InvitationExperience() {
 
   if (guestError) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FFFDF8] px-6 text-center text-[#2B2118]">
-        <p role="alert" className="max-w-md font-ethiopic">
-          {t.invalidInviteMessage}
-        </p>
+      <main
+        lang="am"
+        className="invitation-shell invitation-shell--am flex min-h-screen items-center justify-center px-6 text-center"
+      >
+        <section className="invitation-shell__gate">
+          <p role="alert" className="font-ethiopic">
+            {t.invalidInviteMessage}
+          </p>
+        </section>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen pb-24">
+    <main
+      lang={lang}
+      className={`invitation-shell invitation-shell--${lang} min-h-screen pb-24`}
+    >
       <audio ref={audioRef} src={WEDDING_CONFIG.audioSrc} loop preload="auto" />
 
       {/* 3D Clickable Wax-Seal Envelope */}
@@ -169,7 +177,9 @@ function InvitationExperience() {
         onComplete={() => setEnvelopeOpen(true)}
       />
       {/* Sticky Top Control Bar */}
-      <div className={`invitation-content ${lang === "en" ? "english-typography" : ""}`}>
+      <div
+        className={`invitation-shell__layout invitation-content ${lang === "en" ? "english-typography" : ""}`}
+      >
       <TopControlBar
         lang={lang}
         onToggleLang={() => setLang(lang === "am" ? "en" : "am")}
@@ -251,10 +261,13 @@ export default function Page() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#fffdf8] px-6 text-center text-[#2b2118]">
+        <main
+          lang="am"
+          className="invitation-shell invitation-shell--am flex min-h-screen items-center justify-center px-6 text-center"
+        >
           <section
             role="status"
-            className="max-w-md rounded-3xl border border-[#c59b27]/50 bg-[#fffaf0] px-8 py-10 shadow-xl"
+            className="invitation-shell__gate"
           >
             <p className="font-ethiopic text-sm text-[#8c6d1f]">የሰርግ ግብዣ</p>
             <h1 className="mt-2 text-2xl font-bold">Wedding Invitation</h1>

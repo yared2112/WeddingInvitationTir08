@@ -19,7 +19,7 @@ export default function ScheduleSection({ lang, heading }: ScheduleSectionProps)
         {heading}
       </h2>
 
-      <div className="relative mx-auto max-w-lg space-y-8 before:absolute before:bottom-4 before:left-[0.45rem] before:top-2 before:w-px before:bg-[#c9bda7]">
+      <div className="relative mx-auto max-w-lg space-y-10 before:absolute before:bottom-4 before:left-[0.45rem] before:top-2 before:w-px before:bg-[#c59b27]/55">
         {WEDDING_CONFIG.events.map((event) => {
           const time = lang === "am" ? event.time_am : event.time_en;
           const title = lang === "am" ? event.title_am : event.title_en;
@@ -32,18 +32,18 @@ export default function ScheduleSection({ lang, heading }: ScheduleSectionProps)
             <article key={event.id} className="relative pl-8">
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-1.5 h-4 w-4 rounded-full border-[3px] border-[#fffaf1] bg-[#9a7137] ring-1 ring-[#9a7137]/40"
+                className="absolute left-0 top-1.5 h-3.5 w-3.5 rotate-45 border border-[#c59b27] bg-[#fffdf8]"
               />
               <div className="space-y-3">
-                <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#7b2434] font-ethiopic">
-                  <Clock className="h-4 w-4 shrink-0 text-[#9a7137]" aria-hidden="true" />
+                <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[.04em] text-[#7b2434] font-ethiopic">
+                  <Clock className="h-4 w-4 shrink-0 text-[#c59b27]" strokeWidth={1.4} aria-hidden="true" />
                   <time dateTime={event.start_iso}>{time}</time>
                 </p>
-                <h3 className="text-lg font-bold text-[#2B2118] font-ethiopic sm:text-xl">
+                <h3 className="text-xl font-semibold leading-relaxed text-[#2B2118] font-ethiopic sm:text-2xl">
                   {title}
                 </h3>
-                <div className="flex items-start gap-2 text-sm text-[#6B5B4E] font-ethiopic">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1B6B43]" aria-hidden="true" />
+                <div className="flex items-start gap-2 text-sm leading-[1.8] text-[#6B5B4E] font-ethiopic">
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#c59b27]" strokeWidth={1.4} aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-[#2B2118]">{venue}</p>
                     <p className="mt-0.5 text-xs sm:text-sm">{address}</p>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CalendarPlus } from "lucide-react";
+import HYMonogram from "@/src/components/layout/HYMonogram";
 import { Lang } from "@/src/types/wedding";
 import { WEDDING_CONFIG } from "@/src/data/weddingConfig";
 
@@ -84,20 +85,11 @@ export default function CountdownSection({
         </h2>
 
         <div className="mx-auto mt-6 flex w-full flex-col items-center">
-          <div
-            className="relative flex h-36 w-36 items-center justify-center rounded-full border border-[#c59b5e]/70 bg-[#fffdf8] sm:h-40 sm:w-40"
-            role="img"
-            aria-label="H and Y monogram"
-          >
-            <svg viewBox="0 0 160 160" className="absolute inset-0 h-full w-full" aria-hidden="true">
-              <circle cx="80" cy="80" r="72" fill="none" stroke="#c59b5e" strokeWidth="1" />
-              <path d="M42 115h76M52 124h56" fill="none" stroke="#c59b5e" strokeWidth="1" />
-              <text x="80" y="96" textAnchor="middle" fontFamily="Georgia,serif" fontSize="39" fontStyle="italic" fill="#7b2434">
-                H<tspan fontSize="17" fontStyle="normal" fill="#b08a49"> &amp; </tspan>Y
-              </text>
-              <circle cx="80" cy="29" r="2" fill="#b08a49" />
-            </svg>
-          </div>
+          <HYMonogram
+            monogram={WEDDING_CONFIG.monogram}
+            variant="seal"
+            className="h-36 w-36 text-[#c59b27] sm:h-40 sm:w-40"
+          />
 
           <h3 className={`mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#80592d] sm:text-base ${lang === "am" ? "font-ethiopic" : ""}`}>
             {lang === "am" ? "የሰርጉ ቀን" : "Wedding Date"}
@@ -151,13 +143,3 @@ function formatCalendarDate(isoDate: string): string {
     .replace(/\.\d{3}/, "");
 }
 
-function FloralCorners() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle_at_55%_55%,#f0b0b9_0_11%,#d9788a_12%_22%,#f5cbd0_23%_31%,transparent_32%),radial-gradient(ellipse_at_22%_78%,#778b69_0_8%,transparent_9%),radial-gradient(ellipse_at_82%_24%,#899977_0_8%,transparent_9%)] opacity-90 blur-[1px] sm:h-40 sm:w-40" />
-      <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle_at_45%_55%,#f4d8c8_0_12%,#e7a1aa_13%_23%,#f5cbd0_24%_31%,transparent_32%),radial-gradient(ellipse_at_20%_25%,#778b69_0_8%,transparent_9%),radial-gradient(ellipse_at_80%_78%,#899977_0_8%,transparent 9%)] opacity-90 blur-[1px] sm:h-40 sm:w-40" />
-      <div className="absolute -bottom-12 -left-9 h-32 w-32 rounded-full bg-[radial-gradient(circle_at_60%_40%,#f0b0b9_0_11%,#d9788a_12%_22%,#f5cbd0_23%_31%,transparent_32%),radial-gradient(ellipse_at_22%_78%,#778b69_0_8%,transparent_9%)] opacity-80 blur-[1px] sm:h-40 sm:w-40" />
-      <div className="absolute -bottom-12 -right-9 h-32 w-32 rounded-full bg-[radial-gradient(circle_at_45%_45%,#f4d8c8_0_12%,#e7a1aa_13%_23%,#f5cbd0_24%_31%,transparent 32%),radial-gradient(ellipse_at_80%_78%,#899977_0_8%,transparent 9%)] opacity-80 blur-[1px] sm:h-40 sm:w-40" />
-    </div>
-  );
-}

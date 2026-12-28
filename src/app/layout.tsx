@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, Great_Vibes, Noto_Sans_Ethiopic } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Noto_Sans_Ethiopic } from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -9,8 +9,6 @@ const cormorant = Cormorant_Garamond({
 });
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
-const greatVibes = Great_Vibes({ subsets: ["latin"], variable: "--font-great-vibes", weight: "400" });
-
 const ethiopic = Noto_Sans_Ethiopic({
   subsets: ["ethiopic"],
   weight: ["400", "600", "700"],
@@ -45,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="am" className={`${cormorant.variable} ${dmSans.variable} ${greatVibes.variable} ${ethiopic.variable}`}>
+    <html lang="am" className={`${cormorant.variable} ${dmSans.variable} ${ethiopic.variable}`}>
       <body className="bg-[#FFFDF8] text-[#2B2118] antialiased selection:bg-[#D4A017]/20">
         {children}
       </body>

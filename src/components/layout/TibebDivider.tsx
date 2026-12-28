@@ -8,7 +8,6 @@ export default function TibebDivider() {
         className="h-5 w-full max-w-xs text-[#C59B27]"
         fill="none"
       >
-        {/* Left & Right Gold Lines */}
         <line
           x1="0"
           y1="10"
@@ -28,11 +27,26 @@ export default function TibebDivider() {
           strokeOpacity="0.5"
         />
 
-        {/* Central Woven Tibeb Diamond Motif */}
-        <polygon points="135,10 143,3 151,10 143,17" fill="#8B1E24" />
-        <polygon points="160,2 169,10 160,18 151,10" fill="#C59B27" />
-        <circle cx="160" cy="10" r="2.2" fill="#FAF7F2" />
-        <polygon points="169,10 177,3 185,10 177,17" fill="#1E5631" />
+        <path
+          d="M160 2 170 10 160 18 150 10Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <path
+          d="M160 5 167 10 160 15 153 10Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.75"
+        />
+        <path
+          d="M160 2V6M160 14V18M150 10H154M166 10H170"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.75"
+          strokeLinecap="round"
+        />
+        <circle cx="160" cy="10" r="1.5" fill="currentColor" />
       </svg>
     </div>
   );

@@ -13,6 +13,8 @@ import {
   AlertCircle,
   Camera,
   CameraOff,
+  MessageCircle,
+  Send,
 } from "lucide-react";
 import { Guest } from "@/src/types/wedding";
 
@@ -20,6 +22,44 @@ type AdminGuest = Guest & {
   checked_in?: boolean;
   checked_in_at?: string | null;
 };
+
+type SharePlatform = "telegram" | "whatsapp";
+
+function buildShareHref(
+  platform: SharePlatform,
+  origin: string,
+  guest: AdminGuest,
+) {
+  if (!origin) return undefined;
+
+  const inviteUrl = new URL("/", origin);
+  inviteUrl.searchParams.set("guest", guest.invite_code);
+
+  const shareMessage = [
+    "✝ የሰርግ ጥሪ | Wedding Invitation ✝",
+    "",
+    `ለተከበሩ ${guest.full_name_am}`,
+    `Dear ${guest.full_name_en},`,
+    "",
+    "የግል የሰርግ ጥሪ ካርድዎን ለመክፈት ከታች ያለውን ሊንክ ይጫኑ:",
+    "Tap the link below to open your personalized invitation:",
+    inviteUrl.toString(),
+  ].join("\n");
+
+  if (platform === "telegram") {
+    const telegramUrl = new URL("https://t.me/share/url");
+    telegramUrl.searchParams.set("url", inviteUrl.toString());
+    telegramUrl.searchParams.set(
+      "text",
+      `✝ የሰርግ ጥሪ | Wedding Invitation ✝\nለተከበሩ ${guest.full_name_am} / Dear ${guest.full_name_en}`,
+    );
+    return telegramUrl.toString();
+  }
+
+  const whatsappUrl = new URL("https://wa.me/");
+  whatsappUrl.searchParams.set("text", shareMessage);
+  return whatsappUrl.toString();
+}
 
 export default function AdminScannerPage() {
   const [unlocked, setUnlocked] = useState(false);
@@ -34,6 +74,14 @@ export default function AdminScannerPage() {
   const [scannedGuest, setScannedGuest] = useState<AdminGuest | null>(null);
   const [scanError, setScanError] = useState<string | null>(null);
   const scannerRef = useRef<Html5Qrcode | null>(null);
+  const [siteOrigin, setSiteOrigin] = useState("");
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() =>
+      setSiteOrigin(window.location.origin),
+    );
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   // Load all guests from Supabase (or fallback mock data)
 
@@ -47,7 +95,9 @@ export default function AdminScannerPage() {
       const data = (await response.json()) as { guests: AdminGuest[] };
       setGuests(data.guests);
     } catch {
-      setScanError("Unable to load the guest list. Please refresh and try again.");
+      setScanError(
+        "Unable to load the guest list. Please refresh and try again.",
+      );
     }
   }, [pinInput]);
 
@@ -222,7 +272,7 @@ export default function AdminScannerPage() {
             <Lock className="h-6 w-6" />
           </div>
           <h1 className="text-xl font-bold text-[#2B2118]">
-            Usher & Admin Portal
+            User & Admin Portal
           </h1>
           <p className="text-xs text-[#6B5B4E]">
             Enter the event PIN to view live RSVPs and scan guest entry passes.
@@ -506,19 +556,46 @@ export default function AdminScannerPage() {
                   </div>
                 </div>
 
-                {g.checked_in ? (
-                  <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#1B6B43]/15 px-3 py-1 text-xs font-bold text-[#1B6B43]">
-                    <UserCheck className="h-3.5 w-3.5" /> In
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handleCheckIn(g)}
-                    className="shrink-0 rounded-xl border border-[#D4A017] bg-[#FDF6E9] px-3 py-1.5 text-xs font-bold text-[#8A6812] hover:bg-[#D4A017] hover:text-white transition"
-                  >
-                    Check In
-                  </button>
-                )}
+                <div className="flex shrink-0 flex-col items-end gap-2">
+                  <div className="flex gap-1.5">
+                    <a
+                      href={buildShareHref("telegram", siteOrigin, g)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-disabled={!siteOrigin}
+                      aria-label={`Send ${g.full_name_en}'s invitation via Telegram`}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#0088CC] px-2 py-1 text-[10px] font-bold text-white hover:brightness-110"
+                    >
+                      <Send className="h-3 w-3" />
+                      Telegram
+                    </a>
+                    <a
+                      href={buildShareHref("whatsapp", siteOrigin, g)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-disabled={!siteOrigin}
+                      aria-label={`Send ${g.full_name_en}'s invitation via WhatsApp`}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#25D366] px-2 py-1 text-[10px] font-bold text-white hover:brightness-110"
+                    >
+                      <MessageCircle className="h-3 w-3" />
+                      WhatsApp
+                    </a>
+                  </div>
+
+                  {g.checked_in ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#1B6B43]/15 px-3 py-1 text-xs font-bold text-[#1B6B43]">
+                      <UserCheck className="h-3.5 w-3.5" /> In
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleCheckIn(g)}
+                      className="rounded-xl border border-[#D4A017] bg-[#FDF6E9] px-3 py-1.5 text-xs font-bold text-[#8A6812] hover:bg-[#D4A017] hover:text-white transition"
+                    >
+                      Check In
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>
